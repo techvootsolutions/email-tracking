@@ -7,7 +7,7 @@
         <img src="images/techvoot.svg" alt="Techvoot Solutions" class="img-fluid" style="height: 36px; width: auto" />
       </div>
       <div class="col-lg-4 col-md-12 col-12 text-center">
-        <span class="badge rounded-pill me-1 mb-1" style="
+        <span class="rounded-pill me-1 mb-1 fw-bold" style="
             background-color: #ffffff;
             color: #2fa3a8;
             border: 1px solid #d4edef;
@@ -16,7 +16,7 @@
           ">
           Odoo 17
         </span>
-        <span class="badge rounded-pill me-1 mb-1" style="
+        <span class="rounded-pill me-1 mb-1 fw-bold" style="
             background-color: #ffffff;
             color: #2fa3a8;
             border: 1px solid #d4edef;
@@ -25,7 +25,7 @@
           ">
           Community
         </span>
-        <span class="badge rounded-pill me-1 mb-1" style="
+        <span class="rounded-pill me-1 mb-1 fw-bold" style="
             background-color: #ffffff;
             color: #2fa3a8;
             border: 1px solid #d4edef;
@@ -34,7 +34,7 @@
           ">
           Enterprise
         </span>
-        <span class="badge rounded-pill mb-1" style="
+        <span class="rounded-pill me-1 mb-1 fw-bold" style="
             background-color: #ffffff;
             color: #2fa3a8;
             border: 1px solid #d4edef;
@@ -59,7 +59,7 @@
       <!-- ==================== LEFT CONTENT ==================== -->
       <div class="col-lg-6 col-md-12 col-12">
         <!-- Badge -->
-        <span class="badge rounded-pill mb-3" style="
+        <span class="rounded-pill mb-3" style="
             background-color: #e7f7f7;
             color: #1f7d82;
             border: 1px solid #cceced;
@@ -67,6 +67,7 @@
             padding: 8px 16px;
             letter-spacing: 1px;
             font-weight: 600;
+            display: inline-block;
           ">
           REAL-TIME EMAIL NOTIFICATION TRACKING
         </span>
@@ -146,8 +147,7 @@
         </div>
 
         <!-- CTA -->
-        <label for="tv-doc-anchor" id="tv-explore-doc"
-          class="btn px-4 py-2 fw-semibold text-decoration-none mb-0 tv-explore-btn" style="
+        <a href="#tv-doc-anchor" id="tv-explore-doc" class="btn px-4 py-2 fw-semibold text-decoration-none mb-0" style="
             background-color: #ffffff;
             color: #2fa3a8;
             border: 1px solid #2fa3a8;
@@ -159,7 +159,7 @@
           ">
           <i class="fa fa-book me-2"></i>
           Explore Documentation
-        </label>
+        </a>
       </div>
 
       <!-- ==================== RIGHT FEATURE CARD ==================== -->
@@ -531,7 +531,7 @@
             box-shadow: 0 6px 18px rgba(27, 50, 95, 0.06);
           ">
           <div class="fw-bold mb-2" style="color: #1f7d82; font-size: 32px; line-height: 1.2">
-            Odoo 17
+            v17
           </div>
 
           <div class="fw-semibold" style="
@@ -540,7 +540,7 @@
               text-transform: uppercase;
               letter-spacing: 0.8px;
             ">
-            Compatible
+            Ready &amp; Verified
           </div>
         </div>
       </div>
@@ -972,1103 +972,595 @@
   </div>
 </section>
 
-<!-- ==================== TABBED SECTION (#tv-resources) ==================== -->
-<section id="tv-resources" tabindex="-1" style="
-    background-color: #f0fbfb;
-    scroll-margin-top: 80px;
-    outline: none;
-    --nav-pills-link-active-color: #ffffff;
-    --nav-pills-link-active-bg: #2fa3a8;
-    --bs-nav-pills-link-active-color: #ffffff;
-    --bs-nav-pills-link-active-bg: #2fa3a8;
-    --bs-nav-pills-border-radius: 8px;
-    --nav-pills-border-radius: 8px;
-  ">
-  <div class="container py-5 px-lg-5">
-    <div class="bg-white px-3 pt-2 shadow-sm" style="border-bottom: 1px solid #e1e7ec; border-radius: 16px 16px 0 0">
-      <ul class="nav nav-pills justify-content-center flex-wrap mb-0" id="tv-main-tabs" role="tablist" style="
-          --nav-pills-link-active-color: #ffffff;
-          --nav-pills-link-active-bg: #2fa3a8;
-          --bs-nav-pills-link-active-color: #ffffff;
-          --bs-nav-pills-link-active-bg: #2fa3a8;
-          --bs-nav-pills-border-radius: 8px 8px 0 0;
-          --nav-pills-border-radius: 8px 8px 0 0;
-        ">
-        <!-- Documentation -->
-        <li class="nav-item" role="presentation">
-          <a class="nav-link active fw-semibold d-flex align-items-center gap-2" id="tab-doc-link" data-bs-toggle="tab"
-            data-bs-target="#tab-documentation" href="#tab-documentation" role="tab" aria-controls="tab-documentation"
-            aria-selected="true">
-            <i class="fa fa-book"></i>
-            <span>Documentation</span>
-          </a>
-        </li>
+<!-- ==================== PRODUCT DOCUMENTATION ==================== -->
+<section id="tv-resources" style="background-color: #ffffff">
+  <div class="container py-5">
+    <div class="bg-white shadow-sm p-4 p-lg-5 mb-4" style="border: 1px solid #d4edef; border-radius: 16px;">
+      <div id="tv-doc-anchor" class="text-center mb-4 pb-3" style="border-bottom: 1px solid #e8f8f8; scroll-margin-top: 80px; outline: none;">
+        <div class="d-inline-flex align-items-center justify-content-center mb-2" style="width: 48px; height: 48px; border-radius: 12px; background-color: #e8f8f8; color: #2fa3a8;">
+          <i class="fa fa-picture-o fa-lg"></i>
+        </div>
+        <h2 class="fw-bold h4 mb-1" style="color: #1b325f">
+          Product Documentation
+        </h2>
+        <p class="mb-0 small text-muted">
+          Expand a feature below to view its setup guide and screenshots
+        </p>
+      </div>
 
-        <!-- Releases -->
-        <li class="nav-item" role="presentation">
-          <a class="nav-link fw-semibold d-flex align-items-center gap-2" id="tab-rel-link" data-bs-toggle="tab"
-            data-bs-target="#tab-releases" href="#tab-releases" role="tab" aria-controls="tab-releases"
-            aria-selected="false">
-            <i class="fa fa-tag"></i>
-            <span>Releases</span>
-          </a>
-        </li>
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-12">
+          <!-- Step 1 -->
+          <details class="mb-3" style="border: 1px solid #dcebed; border-radius: 10px; background-color: #ffffff; overflow: hidden; box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);">
+            <summary class="d-flex align-items-center justify-content-between fw-semibold" style="cursor: pointer; padding: 16px 18px; color: #1b325f; list-style: none;">
+              <span><i class="fa fa-pencil me-2" style="color: #2fa3a8"></i>Post Message in Chatter</span>
+              <i class="fa fa-picture-o ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+            </summary>
+            <div class="px-4 pb-3" style="line-height: 1.7; background-color: #f3fafa; color: #1b325f; border-top: 1px solid #d4edef; padding-top: 14px !important;">
+              <h4 class="fw-bold mb-2" style="color: #2fa3a8">Post Message in Chatter</h4>
+              <div class="row gx-3 gy-0 mb-0 mb-md-4">
+                <div class="col-12 col-md-6 mb-2 mb-md-3">
+                  <p class="text-muted mb-0" style="line-height: 1.6">Open any document (Sale Order, Invoice, Lead, Ticket, etc.) that supports chatter functionality and post a message to notify recipients.</p>
+                </div>
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                  <div class="border rounded p-2 text-center" style="background-color: #ffffff; border-color: #b8e4e6">
+                    <img src="s01.png" alt="Post Message in Chatter" class="img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
 
-        <!-- FAQs -->
-        <li class="nav-item" role="presentation">
-          <a class="nav-link fw-semibold d-flex align-items-center gap-2" id="tab-faq-link" data-bs-toggle="tab"
-            data-bs-target="#tab-faqs" href="#tab-faqs" role="tab" aria-controls="tab-faqs" aria-selected="false">
-            <i class="fa fa-question-circle"></i>
-            <span>FAQs</span>
-          </a>
-        </li>
+          <!-- Step 2 -->
+          <details class="mb-3" style="border: 1px solid #dcebed; border-radius: 10px; background-color: #ffffff; overflow: hidden; box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);">
+            <summary class="d-flex align-items-center justify-content-between fw-semibold" style="cursor: pointer; padding: 16px 18px; color: #1b325f; list-style: none;">
+              <span><i class="fa fa-users me-2" style="color: #2fa3a8"></i>Select Email Recipients</span>
+              <i class="fa fa-picture-o ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+            </summary>
+            <div class="px-4 pb-3" style="line-height: 1.7; background-color: #f3fafa; color: #1b325f; border-top: 1px solid #d4edef; padding-top: 14px !important;">
+              <h4 class="fw-bold mb-2" style="color: #2fa3a8">Select Email Recipients</h4>
+              <div class="row gx-3 gy-0 mb-0 mb-md-4">
+                <div class="col-12 col-md-6 mb-2 mb-md-3">
+                  <p class="text-muted mb-0" style="line-height: 1.6">Select the recipients who should receive the email notification from the chatter message.</p>
+                </div>
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                  <div class="border rounded p-2 text-center" style="background-color: #ffffff; border-color: #b8e4e6">
+                    <img src="s02.png" alt="Select Email Recipients" class="img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
 
-        <!-- Support -->
-        <li class="nav-item" role="presentation">
-          <a class="nav-link fw-semibold d-flex align-items-center gap-2" id="tab-sup-link" data-bs-toggle="tab"
-            data-bs-target="#tab-support" href="#tab-support" role="tab" aria-controls="tab-support"
-            aria-selected="false">
-            <i class="fa fa-life-ring"></i>
-            <span>Support</span>
-          </a>
-        </li>
-      </ul>
+          <!-- Step 3 -->
+          <details class="mb-3" style="border: 1px solid #dcebed; border-radius: 10px; background-color: #ffffff; overflow: hidden; box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);">
+            <summary class="d-flex align-items-center justify-content-between fw-semibold" style="cursor: pointer; padding: 16px 18px; color: #1b325f; list-style: none;">
+              <span><i class="fa fa-paper-plane me-2" style="color: #2fa3a8"></i>Send Chatter Message</span>
+              <i class="fa fa-picture-o ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+            </summary>
+            <div class="px-4 pb-3" style="line-height: 1.7; background-color: #f3fafa; color: #1b325f; border-top: 1px solid #d4edef; padding-top: 14px !important;">
+              <h4 class="fw-bold mb-2" style="color: #2fa3a8">Send Chatter Message</h4>
+              <div class="row gx-3 gy-0 mb-0 mb-md-4">
+                <div class="col-12 col-md-6 mb-2 mb-md-3">
+                  <p class="text-muted mb-0" style="line-height: 1.6">Send the message and allow Odoo to generate email notifications for the selected recipients.</p>
+                </div>
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                  <div class="border rounded p-2 text-center" style="background-color: #ffffff; border-color: #b8e4e6">
+                    <img src="s03.png" alt="Send Chatter Message" class="img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 4 -->
+          <details class="mb-3" style="border: 1px solid #dcebed; border-radius: 10px; background-color: #ffffff; overflow: hidden; box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);">
+            <summary class="d-flex align-items-center justify-content-between fw-semibold" style="cursor: pointer; padding: 16px 18px; color: #1b325f; list-style: none;">
+              <span><i class="fa fa-eye me-2" style="color: #2fa3a8"></i>View Notification Tracking</span>
+              <i class="fa fa-picture-o ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+            </summary>
+            <div class="px-4 pb-3" style="line-height: 1.7; background-color: #f3fafa; color: #1b325f; border-top: 1px solid #d4edef; padding-top: 14px !important;">
+              <h4 class="fw-bold mb-2" style="color: #2fa3a8">View Notification Tracking</h4>
+              <div class="row gx-3 gy-0 mb-0 mb-md-4">
+                <div class="col-12 col-md-6 mb-2 mb-md-3">
+                  <p class="text-muted mb-0" style="line-height: 1.6">View the notification tracking information directly within the chatter message.</p>
+                </div>
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                  <div class="border rounded p-2 text-center" style="background-color: #ffffff; border-color: #b8e4e6">
+                    <img src="s04.png" alt="View Notification Tracking" class="img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 5 -->
+          <details class="mb-3" style="border: 1px solid #dcebed; border-radius: 10px; background-color: #ffffff; overflow: hidden; box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);">
+            <summary class="d-flex align-items-center justify-content-between fw-semibold" style="cursor: pointer; padding: 16px 18px; color: #1b325f; list-style: none;">
+              <span><i class="fa fa-info-circle me-2" style="color: #2fa3a8"></i>Recipient Status Icons</span>
+              <i class="fa fa-picture-o ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+            </summary>
+            <div class="px-4 pb-3" style="line-height: 1.7; background-color: #f3fafa; color: #1b325f; border-top: 1px solid #d4edef; padding-top: 14px !important;">
+              <h4 class="fw-bold mb-2" style="color: #2fa3a8">Recipient Status Icons</h4>
+              <div class="row gx-3 gy-0 mb-0 mb-md-4">
+                <div class="col-12 col-md-6 mb-2 mb-md-3">
+                  <p class="text-muted mb-0" style="line-height: 1.6">Each notified recipient is displayed with an intuitive status icon indicating the current email status.</p>
+                </div>
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                  <div class="border rounded p-2 text-center" style="background-color: #ffffff; border-color: #b8e4e6">
+                    <img src="s05.png" alt="Recipient Status Icons" class="img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Step 6 -->
+          <details class="mb-0" style="border: 1px solid #dcebed; border-radius: 10px; background-color: #ffffff; overflow: hidden; box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);">
+            <summary class="d-flex align-items-center justify-content-between fw-semibold" style="cursor: pointer; padding: 16px 18px; color: #1b325f; list-style: none;">
+              <span><i class="fa fa-check-circle me-2" style="color: #2fa3a8"></i>Monitor Delivery Status</span>
+              <i class="fa fa-picture-o ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+            </summary>
+            <div class="px-4 pb-3" style="line-height: 1.7; background-color: #f3fafa; color: #1b325f; border-top: 1px solid #d4edef; padding-top: 14px !important;">
+              <h4 class="fw-bold mb-2" style="color: #2fa3a8">Monitor Delivery Status</h4>
+              <div class="row gx-3 gy-0 mb-0 mb-md-4">
+                <div class="col-12 col-md-6 mb-2 mb-md-3">
+                  <p class="text-muted mb-0" style="line-height: 1.6">Quickly monitor whether notifications were sent successfully, delivered, opened, or encountered delivery issues.</p>
+                </div>
+                <div class="col-12 col-md-6 mb-4 mb-md-0">
+                  <div class="border rounded p-2 text-center" style="background-color: #ffffff; border-color: #b8e4e6">
+                    <img src="s06.png" alt="Monitor Delivery Status" class="img-fluid rounded" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RELEASES & UPDATES ==================== -->
+<section style="background-color: #f0fbfb">
+  <div class="container py-5">
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 col-12 text-center">
+        <h2 class="fw-bold mb-2" style="color: #1b325f; font-size: 28px">
+          Releases &amp; Updates
+        </h2>
+        <div class="mx-auto mb-3" style="width: 64px; height: 4px; background-color: #2fa3a8; border-radius: 4px;"></div>
+        <p class="mb-0" style="color: #5a6d85">
+          Track official updates and releases for Mail Activity Tracking
+        </p>
+      </div>
     </div>
 
-    <div class="tab-content bg-white shadow-sm p-4 p-lg-5" style="
-        border: 1px solid #d4edef;
-        border-radius: 0 0 16px 16px;
-        min-height: 420px;
-      ">
-      <!-- DOCUMENTATION TAB -->
-      <div id="tab-documentation" class="tab-pane fade show active" role="tabpanel" aria-labelledby="tab-doc-link">
-        <div id="tv-doc-anchor" tabindex="-1" class="text-center mb-4 pb-3 border-bottom" style="
-            border-color: #e8f8f8 !important;
-            scroll-margin-top: 80px;
-            outline: none;
-          ">
-          <div class="d-inline-flex align-items-center justify-content-center mb-2" style="
-              width: 46px;
-              height: 46px;
-              border-radius: 12px;
-              background-color: #e6f7f8;
-              color: #2fa3a8;
-            ">
-            <i class="fa fa-book fa-lg"></i>
+    <div class="row g-3 mb-4 justify-content-center">
+      <div class="col-lg-4 col-md-4 col-12">
+        <div class="h-100 d-flex align-items-center p-3" style="background-color: #ffffff; border: 1px solid #e1e7ec; border-radius: 10px; box-shadow: 0 2px 8px rgba(27,50,95,0.05);">
+          <div class="d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; border-radius: 10px; background-color: #e6f7f8; color: #2fa3a8;">
+            <i class="fa fa-code-fork fa-lg"></i>
           </div>
-
-          <h2 class="fw-bold h3 mb-1" style="color: #1b325f">
-            Interactive Product Documentation
-          </h2>
-
-          <p class="mb-0 small text-muted">
-            Select a feature from the sidebar only that setup guide and screenshot is shown
-          </p>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-lg-3 col-12">
-            <div class="setup-guide-sidebar" style="
-                background-color: #ffffff;
-                border: 1px solid #d4edef;
-                border-left: 4px solid #2fa3a8;
-                border-radius: 8px;
-                overflow: hidden;
-              ">
-              <div class="fw-bold small text-uppercase d-flex align-items-center gap-2 px-3 pt-3 pb-2" style="
-                  color: #1b325f;
-                  letter-spacing: 0.5px;
-                  background-color: #f3fafa;
-                  border-bottom: 1px solid #d4edef;
-                ">
-                <i class="fa fa-list" style="color: #2fa3a8"></i>
-                Setup Guide
-              </div>
-              <div class="overflow-auto px-2 py-3" style="max-height: 510px; scrollbar-width: thin">
-                <style>
-                  #tv-setup-tabs .nav-link {
-                    color: #2fa3a8 !important;
-                    background-color: transparent !important;
-                    border-radius: 8px !important;
-                    transition: all 0.2s ease;
-                  }
-
-                  #tv-setup-tabs .nav-link.active {
-                    color: #ffffff !important;
-                    background-color: #2fa3a8 !important;
-                    font-weight: 700 !important;
-                  }
-
-                  #tv-setup-tabs .nav-link:hover:not(.active) {
-                    background-color: #e8f8f8 !important;
-                    color: #1f7d82 !important;
-                  }
-                </style>
-                <div class="nav flex-column nav-pills" id="tv-setup-tabs" role="tablist" style="
-                    --nav-pills-link-active-color: #ffffff;
-                    --nav-pills-link-active-bg: #2fa3a8;
-                    --bs-nav-pills-link-active-color: #ffffff;
-                    --bs-nav-pills-link-active-bg: #2fa3a8;
-                    --bs-nav-pills-border-radius: 8px;
-                    --nav-pills-border-radius: 8px;
-                  ">
-                  <a href="#setup-step-1" data-bs-toggle="tab" data-bs-target="#setup-step-1" role="tab"
-                    aria-controls="setup-step-1" aria-selected="true"
-                    class="nav-link active d-block text-start text-decoration-none mb-2 fw-semibold"
-                    style="border-radius: 8px">
-                    <i class="fa fa-pencil me-2"></i>
-                    1. Post Message in Chatter
-                  </a>
-
-                  <a href="#setup-step-2" data-bs-toggle="tab" data-bs-target="#setup-step-2" role="tab"
-                    aria-controls="setup-step-2" aria-selected="false"
-                    class="nav-link d-block text-start text-decoration-none mb-2 fw-semibold"
-                    style="border-radius: 8px">
-                    <i class="fa fa-users me-2"></i>
-                    2. Select Email Recipients
-                  </a>
-
-                  <a href="#setup-step-3" data-bs-toggle="tab" data-bs-target="#setup-step-3" role="tab"
-                    aria-controls="setup-step-3" aria-selected="false"
-                    class="nav-link d-block text-start text-decoration-none mb-2 fw-semibold"
-                    style="border-radius: 8px">
-                    <i class="fa fa-paper-plane me-2"></i>
-                    3. Send Chatter Message
-                  </a>
-
-                  <a href="#setup-step-4" data-bs-toggle="tab" data-bs-target="#setup-step-4" role="tab"
-                    aria-controls="setup-step-4" aria-selected="false"
-                    class="nav-link d-block text-start text-decoration-none mb-2 fw-semibold"
-                    style="border-radius: 8px">
-                    <i class="fa fa-eye me-2"></i>
-                    4. View Notification Tracking
-                  </a>
-
-                  <a href="#setup-step-5" data-bs-toggle="tab" data-bs-target="#setup-step-5" role="tab"
-                    aria-controls="setup-step-5" aria-selected="false"
-                    class="nav-link d-block text-start text-decoration-none mb-2 fw-semibold"
-                    style="border-radius: 8px">
-                    <i class="fa fa-info-circle me-2"></i>
-                    5. Recipient Status Icons
-                  </a>
-
-                  <a href="#setup-step-6" data-bs-toggle="tab" data-bs-target="#setup-step-6" role="tab"
-                    aria-controls="setup-step-6" aria-selected="false"
-                    class="nav-link d-block text-start text-decoration-none mb-2 fw-semibold"
-                    style="border-radius: 8px">
-                    <i class="fa fa-check-circle me-2"></i>
-                    6. Monitor Delivery Status
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-9 col-12">
-            <div class="setup-guide-content" style="
-                background-color: #ffffff;
-                border: 1px solid #d4edef;
-                border-radius: 8px;
-                overflow: hidden;
-              ">
-              <div class="fw-bold small text-uppercase d-flex align-items-center gap-2 px-3 pt-3 pb-2" style="
-                  color: #1b325f;
-                  letter-spacing: 0.5px;
-                  background-color: #f3fafa;
-                  border-bottom: 1px solid #d4edef;
-                ">
-                <i class="fa fa-book" style="color: #2fa3a8"></i>
-                Feature Details
-              </div>
-
-              <div class="overflow-auto px-3 py-3" style="max-height: 510px; scrollbar-width: thin">
-                <div class="tab-content" id="tv-setup-tab-content">
-                  <!-- STEP 1 -->
-                  <div id="setup-step-1" class="tab-pane fade show active tv-setup-panel" role="tabpanel">
-                    <h4 class="fw-bold mb-2" style="color: #1b325f">
-                      1. Post Message in Chatter
-                    </h4>
-                    <div class="mb-5">
-                      <p class="text-muted mb-3" style="line-height: 1.75">
-                        Open any document (Sale Order, Invoice, Lead, Ticket, etc.) that supports chatter functionality
-                        and post a message to notify recipients.
-                      </p>
-                      <div class="border rounded p-2 text-center"
-                        style="background-color: #ffffff; border-color: #b8e4e6">
-                        <img src="s01.png" alt="Post Message in Chatter" class="img-fluid rounded" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- STEP 2 -->
-                  <div id="setup-step-2" class="tab-pane fade tv-setup-panel" role="tabpanel">
-                    <h4 class="fw-bold mb-2" style="color: #1b325f">
-                      2. Select Email Recipients
-                    </h4>
-                    <div class="mb-5">
-                      <p class="text-muted mb-3" style="line-height: 1.75">
-                        Select the recipients who should receive the email notification from the chatter message.
-                      </p>
-                      <div class="border rounded p-2 text-center"
-                        style="background-color: #ffffff; border-color: #b8e4e6">
-                        <img src="s02.png" alt="Select Email Recipients" class="img-fluid rounded" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- STEP 3 -->
-                  <div id="setup-step-3" class="tab-pane fade tv-setup-panel" role="tabpanel">
-                    <h4 class="fw-bold mb-2" style="color: #1b325f">
-                      3. Send Chatter Message
-                    </h4>
-                    <div class="mb-5">
-                      <p class="text-muted mb-3" style="line-height: 1.75">
-                        Send the message and allow Odoo to generate email notifications for the selected recipients.
-                      </p>
-                      <div class="border rounded p-2 text-center"
-                        style="background-color: #ffffff; border-color: #b8e4e6">
-                        <img src="s03.png" alt="Send Chatter Message" class="img-fluid rounded" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- STEP 4 -->
-                  <div id="setup-step-4" class="tab-pane fade tv-setup-panel" role="tabpanel">
-                    <h4 class="fw-bold mb-2" style="color: #1b325f">
-                      4. View Notification Tracking
-                    </h4>
-                    <div class="mb-5">
-                      <p class="text-muted mb-3" style="line-height: 1.75">
-                        View the notification tracking information directly within the chatter message.
-                      </p>
-                      <div class="border rounded p-2 text-center"
-                        style="background-color: #ffffff; border-color: #b8e4e6">
-                        <img src="s04.png" alt="View Notification Tracking" class="img-fluid rounded" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- STEP 5 -->
-                  <div id="setup-step-5" class="tab-pane fade tv-setup-panel" role="tabpanel">
-                    <h4 class="fw-bold mb-2" style="color: #1b325f">
-                      5. Recipient Status Icons
-                    </h4>
-                    <div class="mb-5">
-                      <p class="text-muted mb-3" style="line-height: 1.75">
-                        Each notified recipient is displayed with an intuitive status icon indicating the current email
-                        status.
-                      </p>
-                      <div class="border rounded p-2 text-center"
-                        style="background-color: #ffffff; border-color: #b8e4e6">
-                        <img src="s05.png" alt="Recipient Status Icons" class="img-fluid rounded" />
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- STEP 6 -->
-                  <div id="setup-step-6" class="tab-pane fade tv-setup-panel" role="tabpanel">
-                    <h4 class="fw-bold mb-2" style="color: #1b325f">
-                      6. Monitor Delivery Status
-                    </h4>
-                    <div class="mb-5">
-                      <p class="text-muted mb-3" style="line-height: 1.75">
-                        Quickly monitor whether notifications were sent successfully, delivered, opened, or encountered
-                        delivery issues.
-                      </p>
-                      <div class="border rounded p-2 text-center"
-                        style="background-color: #ffffff; border-color: #b8e4e6">
-                        <img src="s06.png" alt="Monitor Delivery Status" class="img-fluid rounded" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="ms-3">
+            <div class="small text-muted">Current Version</div>
+            <div class="fw-bold" style="color: #1b325f; font-size: 20px">17.0.1.0</div>
           </div>
         </div>
       </div>
+      <div class="col-lg-4 col-md-4 col-12">
+        <div class="h-100 d-flex align-items-center p-3" style="background-color: #ffffff; border: 1px solid #e1e7ec; border-radius: 10px; box-shadow: 0 2px 8px rgba(27,50,95,0.05);">
+          <div class="d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; border-radius: 10px; background-color: #e6f7f8; color: #2fa3a8;">
+            <i class="fa fa-calendar fa-lg"></i>
+          </div>
+          <div class="ms-3">
+            <div class="small text-muted">Latest Release Date</div>
+            <div class="fw-bold" style="color: #1b325f; font-size: 17px">22<sup>nd</sup> September 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-4 col-12">
+        <div class="h-100 d-flex align-items-center p-3" style="background-color: #ffffff; border: 1px solid #e1e7ec; border-radius: 10px; box-shadow: 0 2px 8px rgba(27,50,95,0.05);">
+          <div class="d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; border-radius: 10px; background-color: #e6f7f8; color: #2fa3a8;">
+            <i class="fa fa-rocket fa-lg"></i>
+          </div>
+          <div class="ms-3">
+            <div class="small text-muted">Release Type</div>
+            <div class="fw-bold" style="color: #1b325f; font-size: 17px">Initial Release</div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-      <!-- RELEASES TAB -->
-      <div id="tab-releases" class="tab-pane fade" role="tabpanel" aria-labelledby="tab-rel-link">
-        <!-- Header -->
-        <div class="text-center mb-4 pb-3" style="border-bottom: 1px solid #e1e7ec">
-          <div class="d-inline-flex align-items-center justify-content-center mb-2" style="
-              width: 50px;
-              height: 50px;
-              border-radius: 12px;
-              background-color: #e6f7f8;
-              color: #2fa3a8;
+    <div class="p-4" style="background-color: #ffffff; border: 1px solid #e1e7ec; border-radius: 12px;">
+      <div class="d-flex align-items-center mb-3">
+        <div class="d-flex align-items-center justify-content-center me-2" style="width: 34px; height: 34px; border-radius: 8px; background-color: #2fa3a8; color: #ffffff;">
+          <i class="fa fa-code-fork"></i>
+        </div>
+        <div>
+          <h5 class="fw-bold mb-0" style="color: #1b325f">Version 17.0.1.0</h5>
+          <small class="text-muted">22<sup>nd</sup> September 2026</small>
+        </div>
+      </div>
+      <div class="ps-2">
+        <p class="mb-0 text-muted small">Initial public release of Mail Activity Tracking for Odoo 17.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FREQUENTLY ASKED QUESTIONS ==================== -->
+<section style="background-color: #ffffff">
+  <div class="container py-5">
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 col-12 text-center">
+        <h2 class="fw-bold mb-2" style="color: #1b325f; font-size: 28px">
+          Frequently Asked Questions
+        </h2>
+        <div class="mx-auto mb-3" style="width: 64px; height: 4px; background-color: #2fa3a8; border-radius: 4px;"></div>
+        <p class="mb-0" style="color: #5a6d85">
+          Common questions about installation, compatibility, and features
+        </p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10 col-12">
+        <!-- FAQ 1 -->
+        <details class="mb-3" style="
+            border: 1px solid #dcebed;
+            border-radius: 10px;
+            background-color: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
+          ">
+          <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
+              cursor: pointer;
+              padding: 16px 18px;
+              color: #1b325f;
+              list-style: none;
             ">
-            <i class="fa fa-history fa-lg"></i>
+            <span>
+              <i class="fa fa-cubes me-2" style="color: #2fa3a8"></i>
+              Is This App Compatible With Odoo Community &amp; Enterprise?
+            </span>
+
+            <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+          </summary>
+
+          <div class="px-4 pb-3 small" style="
+              line-height: 1.7;
+              background-color: #f3fafa;
+              color: #1b325f;
+              border-top: 1px solid #d4edef;
+              padding-top: 14px !important;
+            ">
+            Yes. This module works perfectly with Odoo 17 Community Edition, Enterprise Edition, and Odoo.sh deployments.
           </div>
+        </details>
 
-          <h2 class="fw-bold h3 mb-1" style="color: #1b325f">Release Notes</h2>
+        <!-- FAQ 2 -->
+        <details class="mb-3" style="
+            border: 1px solid #dcebed;
+            border-radius: 10px;
+            background-color: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
+          ">
+          <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
+              cursor: pointer;
+              padding: 16px 18px;
+              color: #1b325f;
+              list-style: none;
+            ">
+            <span>
+              <i class="fa fa-envelope me-2" style="color: #2fa3a8"></i>
+              What Does Mail Activity Tracking Do?
+            </span>
 
-          <p class="mb-0 small text-muted">
-            Version history and changelog for Mail Activity Tracking on Odoo 17
-          </p>
-        </div>
+            <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+          </summary>
 
-        <!-- Release Summary -->
-        <div class="row g-3 justify-content-center mb-4">
-          <!-- Current Version -->
-          <div class="col-lg-4 col-md-4 col-12">
-            <div class="h-100 d-flex align-items-center p-3" style="
-                background-color: #ffffff;
-                border: 1px solid #e1e7ec;
-                border-radius: 10px;
-                box-shadow: 0 2px 8px rgba(27, 50, 95, 0.05);
-              ">
-              <div class="d-flex align-items-center justify-content-center flex-shrink-0" style="
-                  width: 50px;
-                  height: 50px;
-                  border-radius: 10px;
-                  background-color: #e6f7f8;
-                  color: #2fa3a8;
-                ">
-                <i class="fa fa-code-fork fa-lg"></i>
-              </div>
-
-              <div class="ms-3">
-                <div class="small text-muted">Current Version</div>
-
-                <div class="fw-bold" style="color: #1b325f; font-size: 20px">
-                  17.0.1.0
-                </div>
-              </div>
-            </div>
+          <div class="px-4 pb-3 small" style="
+              line-height: 1.7;
+              background-color: #f3fafa;
+              color: #1b325f;
+              border-top: 1px solid #d4edef;
+              padding-top: 14px !important;
+            ">
+            This module displays email notification tracking information directly in Odoo chatter, helping users monitor notification delivery and recipient status in real time.
           </div>
+        </details>
 
-          <!-- Latest Release -->
-          <div class="col-lg-4 col-md-4 col-12">
-            <div class="h-100 d-flex align-items-center p-3" style="
-                background-color: #ffffff;
-                border: 1px solid #e1e7ec;
-                border-radius: 10px;
-                box-shadow: 0 2px 8px rgba(27, 50, 95, 0.05);
-              ">
-              <div class="d-flex align-items-center justify-content-center flex-shrink-0" style="
-                  width: 50px;
-                  height: 50px;
-                  border-radius: 10px;
-                  background-color: #e6f7f8;
-                  color: #2fa3a8;
-                ">
-                <i class="fa fa-calendar fa-lg"></i>
-              </div>
+        <!-- FAQ 3 -->
+        <details class="mb-3" style="
+            border: 1px solid #dcebed;
+            border-radius: 10px;
+            background-color: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
+          ">
+          <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
+              cursor: pointer;
+              padding: 16px 18px;
+              color: #1b325f;
+              list-style: none;
+            ">
+            <span>
+              <i class="fa fa-eye me-2" style="color: #2fa3a8"></i>
+              Where Can I View Email Notification Statuses?
+            </span>
 
-              <div class="ms-3">
-                <div class="small text-muted">Latest Release Date</div>
+            <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+          </summary>
 
-                <div class="fw-bold" style="color: #1b325f; font-size: 17px">
-                  29<sup>th</sup> June 2026
-                </div>
-              </div>
-            </div>
+          <div class="px-4 pb-3 small" style="
+              line-height: 1.7;
+              background-color: #f3fafa;
+              color: #1b325f;
+              border-top: 1px solid #d4edef;
+              padding-top: 14px !important;
+            ">
+            Notification statuses are displayed directly within the chatter alongside the recipients of each message.
           </div>
+        </details>
 
-          <!-- Release Type -->
-          <div class="col-lg-4 col-md-4 col-12">
-            <div class="h-100 d-flex align-items-center p-3" style="
-                background-color: #ffffff;
-                border: 1px solid #e1e7ec;
-                border-radius: 10px;
-                box-shadow: 0 2px 8px rgba(27, 50, 95, 0.05);
-              ">
-              <div class="d-flex align-items-center justify-content-center flex-shrink-0" style="
-                  width: 50px;
-                  height: 50px;
-                  border-radius: 10px;
-                  background-color: #e6f7f8;
-                  color: #2fa3a8;
-                ">
-                <i class="fa fa-rocket fa-lg"></i>
-              </div>
+        <!-- FAQ 4 -->
+        <details class="mb-3" style="
+            border: 1px solid #dcebed;
+            border-radius: 10px;
+            background-color: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
+          ">
+          <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
+              cursor: pointer;
+              padding: 16px 18px;
+              color: #1b325f;
+              list-style: none;
+            ">
+            <span>
+              <i class="fa fa-check-circle me-2" style="color: #2fa3a8"></i>
+              What Types Of Statuses Can Be Tracked?
+            </span>
 
-              <div class="ms-3">
-                <div class="small text-muted">Release Type</div>
+            <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+          </summary>
 
-                <div class="fw-bold" style="color: #1b325f; font-size: 17px">
-                  Initial Release
-                </div>
-              </div>
-            </div>
+          <div class="px-4 pb-3 small" style="
+              line-height: 1.7;
+              background-color: #f3fafa;
+              color: #1b325f;
+              border-top: 1px solid #d4edef;
+              padding-top: 14px !important;
+            ">
+            The module helps users identify notification delivery statuses such as sent, delivered, opened, and other tracking states supported by Odoo mail servers.
           </div>
-        </div>
+        </details>
 
-        <!-- Version Timeline -->
-        <div class="p-4" style="
-            background-color: #f8fbfc;
-            border: 1px solid #e1e7ec;
+        <!-- FAQ 5 -->
+        <details class="mb-3" style="
+            border: 1px solid #dcebed;
+            border-radius: 10px;
+            background-color: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
+          ">
+          <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
+              cursor: pointer;
+              padding: 16px 18px;
+              color: #1b325f;
+              list-style: none;
+            ">
+            <span>
+              <i class="fa fa-sliders me-2" style="color: #2fa3a8"></i>
+              Does This Module Require Additional Configuration?
+            </span>
+
+            <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+          </summary>
+
+          <div class="px-4 pb-3 small" style="
+              line-height: 1.7;
+              background-color: #f3fafa;
+              color: #1b325f;
+              border-top: 1px solid #d4edef;
+              padding-top: 14px !important;
+            ">
+            No. After installation, the tracking information becomes available directly within Odoo chatter automatically without extra manual setup.
+          </div>
+        </details>
+
+        <!-- FAQ 6 -->
+        <details class="mb-0" style="
+            border: 1px solid #dcebed;
+            border-radius: 10px;
+            background-color: #ffffff;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
+          ">
+          <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
+              cursor: pointer;
+              padding: 16px 18px;
+              color: #1b325f;
+              list-style: none;
+            ">
+            <span>
+              <i class="fa fa-life-ring me-2" style="color: #2fa3a8"></i>
+              How Do I Request Customization Or Support?
+            </span>
+
+            <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
+          </summary>
+
+          <div class="px-4 pb-3 small" style="
+              line-height: 1.7;
+              background-color: #f3fafa;
+              color: #1b325f;
+              border-top: 1px solid #d4edef;
+              padding-top: 14px !important;
+            ">
+            Please contact us at <a href="mailto:services@techvoot.com" style="color: #2fa3a8; font-weight: 600; text-decoration: none;">services@techvoot.com</a> to request customization or technical guidance.
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SUPPORT & CONTACT ==================== -->
+<section style="background-color: #f0fbfb">
+  <div class="container py-5">
+    <div class="row justify-content-center mb-4">
+      <div class="col-lg-8 col-12 text-center">
+        <h2 class="fw-bold mb-2" style="color: #1b325f; font-size: 28px">
+          Support &amp; Contact
+        </h2>
+        <div class="mx-auto mb-3" style="width: 64px; height: 4px; background-color: #2fa3a8; border-radius: 4px;"></div>
+        <p class="mb-0" style="color: #5a6d85">
+          Our team is ready to help with installation, configuration, and deployment
+        </p>
+      </div>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-5 col-md-6 col-12">
+        <div class="h-100 p-4 text-center d-flex align-items-center flex-column" style="
+            background-color: #ffffff;
+            border: 1px solid #d4edef;
+            border-top: 4px solid #1f7d82;
             border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(27, 50, 95, 0.08);
           ">
-          <div class="d-flex align-items-center mb-3">
-            <div class="d-flex align-items-center justify-content-center me-2" style="
-                width: 34px;
-                height: 34px;
-                border-radius: 8px;
-                background-color: #2fa3a8;
-                color: #ffffff;
-              ">
-              <i class="fa fa-code-fork"></i>
-            </div>
-
-            <div>
-              <h5 class="fw-bold mb-0" style="color: #1b325f">
-                Version 17.0.1.0
-              </h5>
-
-              <small class="text-muted"> 29<sup>th</sup> June 2026 </small>
-            </div>
-          </div>
-
-          <div class="ps-2">
-            <p class="mb-0 text-muted small">
-              Initial public release of Mail Activity Tracking for Odoo 17.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- FAQS TAB -->
-      <div id="tab-faqs" class="tab-pane fade" role="tabpanel" aria-labelledby="tab-faq-link">
-        <!-- FAQ Header -->
-        <div class="text-center mb-4 pb-3" style="border-bottom: 1px solid #e8f8f8">
-          <div class="d-inline-flex align-items-center justify-content-center mb-2" style="
-              width: 48px;
-              height: 48px;
-              border-radius: 12px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-            ">
-            <i class="fa fa-question-circle fa-lg" style="color: #2fa3a8"></i>
-          </div>
-
-          <h2 class="fw-bold h3 mb-1" style="color: #1b325f">
-            Frequently Asked Questions
-          </h2>
-
-          <p class="mb-0 small text-muted">
-            Common questions about email activity tracking, compatibility, and settings
-          </p>
-        </div>
-
-        <!-- FAQ List -->
-        <div class="row justify-content-center">
-          <div class="col-lg-10 col-12">
-            <!-- FAQ 1 -->
-            <details class="mb-3" style="
-                border: 1px solid #dcebed;
-                border-radius: 10px;
-                background-color: #ffffff;
-                overflow: hidden;
-                box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
-              ">
-              <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
-                  cursor: pointer;
-                  padding: 16px 18px;
-                  color: #1b325f;
-                  list-style: none;
-                ">
-                <span>
-                  <i class="fa fa-cubes me-2" style="color: #2fa3a8"></i>
-                  Is This App Compatible With Odoo Community &amp; Enterprise?
-                </span>
-
-                <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
-              </summary>
-
-              <div class="px-4 pb-3 small" style="
-                  line-height: 1.7;
-                  background-color: #f3fafa;
-                  color: #1b325f;
-                  border-top: 1px solid #d4edef;
-                  padding-top: 14px !important;
-                ">
-                Yes. This module works perfectly with Odoo 17 Community Edition, Enterprise Edition, and Odoo.sh
-                deployments.
-              </div>
-            </details>
-
-            <!-- FAQ 2 -->
-            <details class="mb-3" style="
-                border: 1px solid #dcebed;
-                border-radius: 10px;
-                background-color: #ffffff;
-                overflow: hidden;
-                box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
-              ">
-              <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
-                  cursor: pointer;
-                  padding: 16px 18px;
-                  color: #1b325f;
-                  list-style: none;
-                ">
-                <span>
-                  <i class="fa fa-envelope me-2" style="color: #2fa3a8"></i>
-                  What Does Mail Activity Tracking Do?
-                </span>
-
-                <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
-              </summary>
-
-              <div class="px-4 pb-3 small" style="
-                  line-height: 1.7;
-                  background-color: #f3fafa;
-                  color: #1b325f;
-                  border-top: 1px solid #d4edef;
-                  padding-top: 14px !important;
-                ">
-                This module displays email notification tracking information directly in Odoo chatter, helping users
-                monitor notification delivery and recipient status in real time.
-              </div>
-            </details>
-
-            <!-- FAQ 3 -->
-            <details class="mb-3" style="
-                border: 1px solid #dcebed;
-                border-radius: 10px;
-                background-color: #ffffff;
-                overflow: hidden;
-                box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
-              ">
-              <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
-                  cursor: pointer;
-                  padding: 16px 18px;
-                  color: #1b325f;
-                  list-style: none;
-                ">
-                <span>
-                  <i class="fa fa-eye me-2" style="color: #2fa3a8"></i>
-                  Where Can I View Email Notification Statuses?
-                </span>
-
-                <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
-              </summary>
-
-              <div class="px-4 pb-3 small" style="
-                  line-height: 1.7;
-                  background-color: #f3fafa;
-                  color: #1b325f;
-                  border-top: 1px solid #d4edef;
-                  padding-top: 14px !important;
-                ">
-                Notification statuses are displayed directly within the chatter alongside the recipients of each
-                message.
-              </div>
-            </details>
-
-            <!-- FAQ 4 -->
-            <details class="mb-3" style="
-                border: 1px solid #dcebed;
-                border-radius: 10px;
-                background-color: #ffffff;
-                overflow: hidden;
-                box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
-              ">
-              <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
-                  cursor: pointer;
-                  padding: 16px 18px;
-                  color: #1b325f;
-                  list-style: none;
-                ">
-                <span>
-                  <i class="fa fa-check-circle me-2" style="color: #2fa3a8"></i>
-                  What Types Of Statuses Can Be Tracked?
-                </span>
-
-                <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
-              </summary>
-
-              <div class="px-4 pb-3 small" style="
-                  line-height: 1.7;
-                  background-color: #f3fafa;
-                  color: #1b325f;
-                  border-top: 1px solid #d4edef;
-                  padding-top: 14px !important;
-                ">
-                The module helps users identify notification delivery statuses such as sent, delivered, opened, and
-                other tracking states supported by Odoo mail servers.
-              </div>
-            </details>
-
-            <!-- FAQ 5 -->
-            <details class="mb-3" style="
-                border: 1px solid #dcebed;
-                border-radius: 10px;
-                background-color: #ffffff;
-                overflow: hidden;
-                box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
-              ">
-              <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
-                  cursor: pointer;
-                  padding: 16px 18px;
-                  color: #1b325f;
-                  list-style: none;
-                ">
-                <span>
-                  <i class="fa fa-sliders me-2" style="color: #2fa3a8"></i>
-                  Does This Module Require Additional Configuration?
-                </span>
-
-                <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
-              </summary>
-
-              <div class="px-4 pb-3 small" style="
-                  line-height: 1.7;
-                  background-color: #f3fafa;
-                  color: #1b325f;
-                  border-top: 1px solid #d4edef;
-                  padding-top: 14px !important;
-                ">
-                No. After installation, the tracking information becomes available directly within Odoo chatter
-                automatically without extra manual setup.
-              </div>
-            </details>
-
-            <!-- FAQ 6 -->
-            <details class="mb-3" style="
-                border: 1px solid #dcebed;
-                border-radius: 10px;
-                background-color: #ffffff;
-                overflow: hidden;
-                box-shadow: 0 2px 6px rgba(27, 50, 95, 0.05);
-              ">
-              <summary class="d-flex align-items-center justify-content-between fw-semibold" style="
-                  cursor: pointer;
-                  padding: 16px 18px;
-                  color: #1b325f;
-                  list-style: none;
-                ">
-                <span>
-                  <i class="fa fa-life-ring me-2" style="color: #2fa3a8"></i>
-                  How Do I Request Customization Or Support?
-                </span>
-
-                <i class="fa fa-question-circle ms-3" style="color: #2fa3a8; font-size: 14px"></i>
-              </summary>
-
-              <div class="px-4 pb-3 small" style="
-                  line-height: 1.7;
-                  background-color: #f3fafa;
-                  color: #1b325f;
-                  border-top: 1px solid #d4edef;
-                  padding-top: 14px !important;
-                ">
-                Please contact us at <a href="mailto:hello@techvoot.com" class="fw-semibold text-decoration-none"
-                  style="color: #2fa3a8 !important">hello@techvoot.com</a> to request customization or technical
-                guidance.
-              </div>
-            </details>
-          </div>
-        </div>
-      </div>
-
-      <!-- SUPPORT TAB -->
-      <div id="tab-support" class="tab-pane fade" role="tabpanel" aria-labelledby="tab-sup-link">
-        <div class="text-center mb-4 pb-3 border-bottom" style="border-color: #e8f8f8 !important">
-          <div class="d-inline-flex align-items-center justify-content-center mb-2" style="
-              width: 46px;
-              height: 46px;
+          <div class="d-inline-flex align-items-center justify-content-center mb-3" style="
+              width: 52px;
+              height: 52px;
               border-radius: 12px;
               background-color: #e6f7f8;
               color: #2fa3a8;
             ">
-            <i class="fa fa-life-ring fa-lg"></i>
+            <i class="fa fa-envelope fa-lg"></i>
           </div>
 
-          <h2 class="fw-bold h3 mb-1" style="color: #1b325f">
-            Support &amp; Contact
-          </h2>
+          <h4 class="fw-bold mb-2" style="color: #1b325f">Email Support</h4>
 
-          <p class="mb-0 small text-muted" style="color: #1b325f">
-            Our team is ready to help with installation, configuration, and
-            deployment
+          <p class="text-muted small mb-4">
+            Reach our technical team for installation help, configuration guidance, or customization requests. We respond within 24 hours.
           </p>
+
+          <a href="mailto:services@techvoot.com" class="d-inline-flex align-items-center justify-content-center text-decoration-none fw-semibold" style="
+              background-color: #f0fbfb;
+              color: #2fa3a8;
+              border: 1px solid #d4edef;
+              border-radius: 8px;
+              padding: 10px 18px;
+              font-size: 13px;
+              margin-top: auto;
+            ">
+            <i class="fa fa-envelope me-2"></i>
+            services@techvoot.com
+          </a>
         </div>
+      </div>
 
-        <div class="row g-4 justify-content-center">
-          <div class="col-lg-5 col-md-6 col-12">
-            <div class="h-100 p-4 text-center d-flex align-items-center flex-column" style="
-                background-color: #ffffff;
-                border: 1px solid #d4edef;
-                border-top: 4px solid #1f7d82;
-                border-radius: 12px;
-                box-shadow: 0 4px 12px rgba(27, 50, 95, 0.08);
-              ">
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="
-                  width: 52px;
-                  height: 52px;
-                  border-radius: 12px;
-                  background-color: #e6f7f8;
-                  color: #2fa3a8;
-                ">
-                <i class="fa fa-envelope fa-lg"></i>
-              </div>
-
-              <h4 class="fw-bold mb-2" style="color: #1b325f">Email Support</h4>
-
-              <p class="text-muted small mb-4">
-                Reach our technical team for installation help, configuration
-                guidance, or customization requests. We respond within 24 hours.
-              </p>
-
-              <a href="mailto:hello@techvoot.com"
-                class="d-inline-flex align-items-center justify-content-center text-decoration-none fw-semibold" style="
-                  background-color: #f0fbfb;
-                  color: #2fa3a8;
-                  border: 1px solid #d4edef;
-                  border-radius: 8px;
-                  padding: 10px 18px;
-                  font-size: 13px;
-                  margin-top: auto;
-                ">
-                <i class="fa fa-envelope me-2"></i>
-                hello@techvoot.com
-              </a>
-            </div>
+      <div class="col-lg-5 col-md-6 col-12">
+        <div class="h-100 p-4 text-center d-flex align-items-center flex-column" style="
+            background-color: #ffffff;
+            border: 1px solid #d4edef;
+            border-top: 4px solid #1f7d82;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(27, 50, 95, 0.08);
+          ">
+          <div class="d-inline-flex align-items-center justify-content-center mb-3" style="
+              width: 52px;
+              height: 52px;
+              border-radius: 12px;
+              background-color: #e6f7f8;
+              color: #1f7d82;
+            ">
+            <i class="fa fa-globe fa-lg"></i>
           </div>
 
-          <div class="col-lg-5 col-md-6 col-12">
-            <div class="h-100 p-4 text-center d-flex align-items-center flex-column" style="
-                background-color: #ffffff;
-                border: 1px solid #d4edef;
-                border-top: 4px solid #1f7d82;
-                border-radius: 12px;
-                box-shadow: 0 4px 12px rgba(27, 50, 95, 0.08);
-              ">
-              <div class="d-inline-flex align-items-center justify-content-center mb-3" style="
-                  width: 52px;
-                  height: 52px;
-                  border-radius: 12px;
-                  background-color: #e6f7f8;
-                  color: #1f7d82;
-                ">
-                <i class="fa fa-globe fa-lg"></i>
-              </div>
+          <h4 class="fw-bold mb-2" style="color: #1b325f">Techvoot Solutions</h4>
 
-              <h4 class="fw-bold mb-2" style="color: #1b325f">
-                Techvoot Solutions
-              </h4>
+          <p class="text-muted small mb-4">
+            Odoo implementation, customization, consulting, and migration services for businesses worldwide.
+          </p>
 
-              <p class="text-muted small mb-4">
-                Odoo implementation, customization, consulting, and migration
-                services for businesses worldwide.
-              </p>
-
-              <a href="https://www.techvoot.com" target="_blank"
-                class="d-inline-flex align-items-center justify-content-center text-decoration-none fw-semibold" style="
-                  background-color: #f0fbfb;
-                  color: #2fa3a8;
-                  border: 1px solid #d4edef;
-                  border-radius: 8px;
-                  padding: 10px 18px;
-                  font-size: 13px;
-                  margin-top: auto;
-                ">
-                <i class="fa fa-globe me-2"></i>
-                www.techvoot.com
-              </a>
-            </div>
-          </div>
+          <a href="https://www.techvoot.com" target="_blank" class="d-inline-flex align-items-center justify-content-center text-decoration-none fw-semibold" style="
+              background-color: #f0fbfb;
+              color: #2fa3a8;
+              border: 1px solid #d4edef;
+              border-radius: 8px;
+              padding: 10px 18px;
+              font-size: 13px;
+              margin-top: auto;
+            ">
+            <i class="fa fa-globe me-2"></i>
+            www.techvoot.com
+          </a>
         </div>
       </div>
     </div>
-
-    <script>
-      (function () {
-        var resources = document.getElementById('tv-resources');
-        if (!resources) return;
-
-        function activateMainTab(link) {
-          if (!link) return;
-          var targetSel = link.getAttribute('data-bs-target') || link.getAttribute('href');
-          if (!targetSel) return;
-          var pane = resources.querySelector(targetSel);
-          if (!pane) return;
-          resources.querySelectorAll('.tab-pane:not(.tv-setup-panel)').forEach(function (p) {
-            p.classList.remove('show', 'active');
-          });
-          resources.querySelectorAll('#tv-main-tabs .nav-link').forEach(function (l) {
-            l.classList.remove('active');
-          });
-          pane.classList.add('show', 'active');
-          link.classList.add('active');
-        }
-
-        function activateSideTab(link) {
-          if (!link) return;
-          var targetSel = link.getAttribute('data-bs-target') || link.getAttribute('href');
-          if (!targetSel) return;
-          var pane = resources.querySelector(targetSel);
-          if (!pane) return;
-          resources.querySelectorAll('#tab-documentation .tab-pane').forEach(function (p) {
-            p.classList.remove('show', 'active');
-          });
-          resources.querySelectorAll('#tv-setup-tabs .nav-link').forEach(function (l) {
-            l.classList.remove('active');
-          });
-          pane.classList.add('show', 'active');
-          link.classList.add('active');
-        }
-
-        resources.querySelectorAll('#tv-main-tabs [data-bs-toggle="tab"]').forEach(function (link) {
-          link.addEventListener('click', function (e) {
-            e.preventDefault();
-            activateMainTab(link);
-          });
-        });
-
-        resources.querySelectorAll('#tv-setup-tabs [data-bs-toggle="tab"]').forEach(function (link) {
-          link.addEventListener('click', function (e) {
-            e.preventDefault();
-            activateSideTab(link);
-          });
-        });
-
-        document.querySelectorAll('.tv-explore-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var docLink = resources.querySelector('#tab-doc-link');
-            var anchor = document.getElementById('tv-doc-anchor');
-            activateMainTab(docLink);
-            if (resources.scrollIntoView) {
-              resources.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            if (anchor) {
-              setTimeout(function () {
-                anchor.focus({ preventScroll: true });
-              }, 350);
-            }
-          });
-        });
-      })();
-    </script>
   </div>
 </section>
 
 <!-- ==================== RECOMMENDED APPS ==================== -->
 <section style="background-color: #ffffff; border-top: 1px solid #e8f8f8">
   <div class="container py-5">
-    <style>
-      .tv-recommend-card {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .tv-recommend-card:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 24px rgba(27, 50, 95, 0.08) !important;
-      }
-    </style>
-
     <div class="row justify-content-center mb-4">
       <div class="col-lg-8 col-12 text-center">
-        <span class="badge rounded-pill mb-2" style="
-            background-color: #e8f8f8;
-            color: #1f7d82;
-            font-size: 11px;
-            padding: 6px 14px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-          ">More Odoo Apps</span>
-        <h2 class="fw-bold mb-2" style="color: #1b325f; font-size: 28px">
-          Recommended by Techvoot Solutions
-        </h2>
-        <div class="mx-auto mb-3" style="
-            width: 64px;
-            height: 4px;
-            background-color: #2fa3a8;
-            border-radius: 4px;
-          "></div>
-        <p class="mb-0 text-muted" style="font-size: 15px">
-          Discover more of our top-rated Odoo modules to streamline your
-          business operations.
-        </p>
+        <span class="badge rounded-pill mb-2" style="background-color: #e8f8f8; color: #1f7d82; font-size: 11px; padding: 6px 14px; letter-spacing: 1px; text-transform: uppercase;">More Odoo Apps</span>
+        <h2 class="fw-bold mb-2" style="color: #1b325f; font-size: 28px">Recommended by Techvoot Solutions</h2>
+        <div class="mx-auto mb-3" style="width: 64px; height: 4px; background-color: #2fa3a8; border-radius: 4px;"></div>
+        <p class="mb-0 text-muted" style="font-size: 15px">Discover more of our top-rated Odoo modules to streamline your business operations.</p>
       </div>
     </div>
 
     <div class="row justify-content-center mb-5">
       <div class="col-lg-10 col-12">
-        <!-- ==================== APP 1 ==================== -->
-        <a href="https://apps.odoo.com/apps/modules/17.0/tv_service_desk/" target="_blank"
-          class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start tv-recommend-card mb-3"
-          style="
-            border-radius: 14px;
-            background-color: #ffffff;
-            border: 1px solid #dceff0;
-            border-left: 4px solid #2fa3a8;
-            box-shadow: 0 6px 20px rgba(27, 50, 95, 0.05);
-            padding: 18px 20px;
-          ">
-          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3"
-            style="
-              width: 44px;
-              height: 44px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 18px;
-            ">
-            <i class="fa fa-life-ring"></i>
-          </div>
+
+        <a href="https://apps.odoo.com/apps/modules/17.0/tv_ai_description_enhancer/" target="_blank" class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start mb-3" style="border-radius: 14px; background-color: #ffffff; border: 1px solid #dceff0; border-left: 4px solid #2fa3a8; box-shadow: 0 6px 20px rgba(27,50,95,0.05); padding: 18px 20px;">
+          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3" style="width: 44px; height: 44px; background-color: #e8f8f8; color: #2fa3a8; font-size: 18px;"><i class="fa fa-magic"></i></div>
           <div class="flex-grow-1">
-            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">
-              All In One Helpdesk Management
-            </div>
-            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">
-              Complete ticketing system, SLA policy engine, customer portal, timesheet tracking, and multi-team support
-              desk for Odoo 17.
-            </div>
+            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">AI Description Enhancer</div>
+            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">Generate compelling product descriptions automatically using AI for e-commerce, inventory, and product management in Odoo.</div>
           </div>
-          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3"
-            style="
-              width: 36px;
-              height: 36px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 14px;
-            ">
-            <i class="fa fa-external-link"></i>
-          </div>
+          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3" style="width: 36px; height: 36px; background-color: #e8f8f8; color: #2fa3a8; font-size: 14px;"><i class="fa fa-external-link"></i></div>
         </a>
 
-        <!-- ==================== APP 2 ==================== -->
-        <a href="https://apps.odoo.com/apps/modules/17.0/tv_ai_description_enhancer/" target="_blank"
-          class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start tv-recommend-card mb-3"
-          style="
-            border-radius: 14px;
-            background-color: #ffffff;
-            border: 1px solid #dceff0;
-            border-left: 4px solid #2fa3a8;
-            box-shadow: 0 6px 20px rgba(27, 50, 95, 0.05);
-            padding: 18px 20px;
-          ">
-          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3"
-            style="
-              width: 44px;
-              height: 44px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 18px;
-            ">
-            <i class="fa fa-pencil-square-o"></i>
-          </div>
+        <a href="https://apps.odoo.com/apps/modules/17.0/tv_direct_print_management/" target="_blank" class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start mb-3" style="border-radius: 14px; background-color: #ffffff; border: 1px solid #dceff0; border-left: 4px solid #2fa3a8; box-shadow: 0 6px 20px rgba(27,50,95,0.05); padding: 18px 20px;">
+          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3" style="width: 44px; height: 44px; background-color: #e8f8f8; color: #2fa3a8; font-size: 18px;"><i class="fa fa-print"></i></div>
           <div class="flex-grow-1">
-            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">
-              AI Copywriter &amp; Description Enhancer
-            </div>
-            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">
-              AI-powered text refinement, tone adjustment, multi-language translation, and grammar corrections for Odoo
-              description fields.
-            </div>
+            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">Direct Print Management</div>
+            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">Print reports, receipts, and shipping labels directly to any local, network, or thermal printer without downloading PDFs.</div>
           </div>
-          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3"
-            style="
-              width: 36px;
-              height: 36px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 14px;
-            ">
-            <i class="fa fa-external-link"></i>
-          </div>
+          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3" style="width: 36px; height: 36px; background-color: #e8f8f8; color: #2fa3a8; font-size: 14px;"><i class="fa fa-external-link"></i></div>
         </a>
 
-        <!-- ==================== APP 3 ==================== -->
-        <a href="https://apps.odoo.com/apps/modules/17.0/tv_product_barcode_generate/" target="_blank"
-          class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start tv-recommend-card mb-3"
-          style="
-            border-radius: 14px;
-            background-color: #ffffff;
-            border: 1px solid #dceff0;
-            border-left: 4px solid #2fa3a8;
-            box-shadow: 0 6px 20px rgba(27, 50, 95, 0.05);
-            padding: 18px 20px;
-          ">
-          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3"
-            style="
-              width: 44px;
-              height: 44px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 18px;
-            ">
-            <i class="fa fa-barcode"></i>
-          </div>
+        <a href="https://apps.odoo.com/apps/modules/17.0/tv_service_desk/" target="_blank" class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start mb-3" style="border-radius: 14px; background-color: #ffffff; border: 1px solid #dceff0; border-left: 4px solid #2fa3a8; box-shadow: 0 6px 20px rgba(27,50,95,0.05); padding: 18px 20px;">
+          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3" style="width: 44px; height: 44px; background-color: #e8f8f8; color: #2fa3a8; font-size: 18px;"><i class="fa fa-ticket"></i></div>
           <div class="flex-grow-1">
-            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">
-              Product Barcode Generator
-            </div>
-            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">
-              Automatically generate unique, standardized product barcodes using sequence rules and custom formats.
-            </div>
+            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">All in One Helpdesk</div>
+            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">Streamline your support operations with custom stages, SLA rules, ticket priorities, and customer satisfaction tracking.</div>
           </div>
-          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3"
-            style="
-              width: 36px;
-              height: 36px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 14px;
-            ">
-            <i class="fa fa-external-link"></i>
-          </div>
+          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3" style="width: 36px; height: 36px; background-color: #e8f8f8; color: #2fa3a8; font-size: 14px;"><i class="fa fa-external-link"></i></div>
         </a>
 
-        <!-- ==================== APP 4 ==================== -->
-        <a href="https://apps.odoo.com/apps/modules/17.0/tv_direct_print_management/" target="_blank"
-          class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start tv-recommend-card mb-0"
-          style="
-            border-radius: 14px;
-            background-color: #ffffff;
-            border: 1px solid #dceff0;
-            border-left: 4px solid #2fa3a8;
-            box-shadow: 0 6px 20px rgba(27, 50, 95, 0.05);
-            padding: 18px 20px;
-          ">
-          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3"
-            style="
-              width: 44px;
-              height: 44px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 18px;
-            ">
-            <i class="fa fa-print"></i>
-          </div>
+        <a href="https://apps.odoo.com/apps/modules/17.0/pf_challan_notepad/" target="_blank" class="text-decoration-none d-flex flex-column flex-md-row align-items-center text-center text-md-start mb-0" style="border-radius: 14px; background-color: #ffffff; border: 1px solid #dceff0; border-left: 4px solid #2fa3a8; box-shadow: 0 6px 20px rgba(27,50,95,0.05); padding: 18px 20px;">
+          <div class="d-flex align-items-center justify-content-center me-md-3 mb-3 mb-md-0 flex-shrink-0 rounded-3" style="width: 44px; height: 44px; background-color: #e8f8f8; color: #2fa3a8; font-size: 18px;"><i class="fa fa-file-text-o"></i></div>
           <div class="flex-grow-1">
-            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">
-              Direct Print Management
-            </div>
-            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">
-              Print reports, receipts, and shipping labels directly to any local, network, or thermal printer without
-              downloading PDFs.
-            </div>
+            <div class="fw-bold mb-1" style="color: #1b325f; font-size: 16px">PF Challan Notepad</div>
+            <div class="small mb-0" style="color: #5a6d85; line-height: 1.6">Simplify PF (Provident Fund) challan preparation and reporting in Odoo. Generate structured PF contribution reports from paid payslips for Indian payroll compliance.</div>
           </div>
-          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3"
-            style="
-              width: 36px;
-              height: 36px;
-              background-color: #e8f8f8;
-              color: #2fa3a8;
-              font-size: 14px;
-            ">
-            <i class="fa fa-external-link"></i>
-          </div>
+          <div class="d-flex align-items-center justify-content-center flex-shrink-0 ms-md-3 mt-3 mt-md-0 rounded-3" style="width: 36px; height: 36px; background-color: #e8f8f8; color: #2fa3a8; font-size: 14px;"><i class="fa fa-external-link"></i></div>
         </a>
+
       </div>
     </div>
 
     <div class="text-center">
-      <a href="https://apps.odoo.com/apps/modules/browse?author=Techvoot%20Solutions" target="_blank"
-        class="d-inline-flex align-items-center justify-content-center gap-2 fw-semibold text-decoration-none" style="
-          color: #2fa3a8;
-          background-color: #ffffff;
-          border: 1px solid #2fa3a8;
-          border-radius: 10px;
-          padding: 12px 24px;
-          font-size: 14px;
-          box-shadow: 0 4px 12px rgba(27, 50, 95, 0.06);
-          transition: all 0.2s ease;
-        ">
+      <a href="https://apps.odoo.com/apps/modules/browse?author=Techvoot%20Solutions" target="_blank" class="d-inline-flex align-items-center justify-content-center gap-2 fw-semibold text-decoration-none" style="color: #2fa3a8; background-color: #ffffff; border: 1px solid #2fa3a8; border-radius: 10px; padding: 12px 24px; font-size: 14px; box-shadow: 0 4px 12px rgba(27,50,95,0.06);">
         <i class="fa fa-th-large"></i>
         <span>Explore All Techvoot Solutions Apps</span>
       </a>
@@ -2079,28 +1571,15 @@
 <!-- ==================== FOOTER ==================== -->
 <section style="background-color: #f5fbfb; border-top: 1px solid #dceff0">
   <div class="px-3 py-2 mx-auto" style="max-width: 1140px">
-    <div
-      class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
       <div class="d-flex align-items-center gap-2">
-        <div class="d-flex align-items-center justify-content-center" style="
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            background-color: #e7f7f7;
-            color: #2fa3a8;
-          ">
+        <div class="d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; border-radius: 10px; background-color: #e7f7f7; color: #2fa3a8;">
           <i class="fa fa-envelope-o"></i>
         </div>
-
-        <span class="fw-semibold" style="color: #1b325f; font-size: 14px">
-          Mail Activity Tracking
-        </span>
+        <span class="fw-semibold" style="color: #1b325f; font-size: 14px">Mail Activity Tracking</span>
       </div>
-
       <div class="small" style="color: #5a6d85; font-size: 12px">
-        &copy; 2026 Techvoot Solutions
-        <span style="color: #2fa3a8">&bull;</span>
-        Built for Odoo 17
+        &copy; 2026 Techvoot Solutions <span style="color: #2fa3a8">&bull;</span> Built for Odoo 17
       </div>
     </div>
   </div>
