@@ -8,7 +8,7 @@ from odoo.exceptions import MissingError, UserError, ValidationError
 from odoo.tests.common import Form, TransactionCase
 from odoo.tools import mute_logger
 
-from ..controllers.main import MailTrackingController
+from ..controllers.maintracking import MailTrackingController
 
 # HACK https://github.com/odoo/odoo/pull/78424 because website is not dependency
 try:

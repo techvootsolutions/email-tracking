@@ -3,7 +3,7 @@ from email.utils import getaddresses
 from lxml import etree
 
 from odoo import _, api, fields, models
-from odoo.tools import email_split, email_split_and_format
+from odoo.tools import email_split
 
 
 class MailThread(models.AbstractModel):
@@ -89,7 +89,8 @@ class MailThread(models.AbstractModel):
         for record in self:
             emails_extra = record.message_ids.mapped(field_mail)
             for email in emails_extra:
-                email_extra_formated_list.extend(email_split_and_format(email))
+                if email:
+                    email_extra_formated_list.append(email)
         email_extra_formated_list = set(email_extra_formated_list)
         email_extra_list = [x[1] for x in getaddresses(email_extra_formated_list)]
         partners_info = self.sudo()._message_partner_info_from_emails(email_extra_list)

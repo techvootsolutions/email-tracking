@@ -1,11 +1,12 @@
-from odoo import api, models, tools
+from odoo import api, models
+from odoo.tools import ormcache
 
 
 class MailAlias(models.Model):
     _inherit = "mail.alias"
 
     @api.model
-    @tools.ormcache()
+    @ormcache()
     def get_aliases(self):
         """We want to discard these addresses for trackings"""
         aliases = {

@@ -3,7 +3,7 @@ import re
 import time
 import urllib.parse
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from collections import namedtuple
 from urllib.parse import urljoin
 import requests
@@ -229,12 +229,14 @@ class MailActivityTracking(models.Model):
             )
         )
 
-    def read(self, fields=None, load="_classic_read"):
+    def read(self, fields=None, load=None):
         """Override to explicitly call check_access_rule, that is not called
         by the ORM. It instead directly fetches ir.rules and apply them.
         """
         if not self.env.user.has_group("base.group_system"):
             self.check_access_rule("read")
+        if load is None:
+            return super().read(fields=fields)
         return super().read(fields=fields, load=load)
 
     @api.model
@@ -414,7 +416,7 @@ class MailActivityTracking(models.Model):
     def _tracking_sent_prepare(self, mail_server, smtp_server, message, message_id):
         self.ensure_one()
         ts = time.time()
-        dt = datetime.utcfromtimestamp(ts)
+        dt = datetime.fromtimestamp(ts, tz=timezone.utc)
         self._message_partners_check(message, message_id)
         self.sudo().write({"state": "sent"})
         return {
@@ -537,7 +539,7 @@ class MailActivityTracking(models.Model):
         except Exception:
             ts = False
         if ts:
-            dt = datetime.utcfromtimestamp(ts)
+            dt = datetime.fromtimestamp(ts, tz=timezone.utc)
             metadata.update(
                 {
                     "timestamp": ts,
