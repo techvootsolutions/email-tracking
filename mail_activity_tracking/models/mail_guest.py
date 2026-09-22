@@ -4,7 +4,8 @@ from odoo import models
 class MailGuest(models.Model):
     _inherit = "mail.guest"
 
-    def _init_messaging(self, store):
+    def _init_messaging(self):
         """For discuss"""
-        super()._init_messaging(store)
-        store.add({"failed_counter": False})
+        values = super()._init_messaging()
+        values["failed_counter"] = False
+        return values

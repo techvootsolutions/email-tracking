@@ -14,7 +14,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from ..wizards.res_config_settings import MAILGUN_TIMEOUT
 
 from odoo.fields import Command
-from odoo.tools import email_split
+from odoo.tools import email_split, cache
 
 _logger = logging.getLogger(__name__)
 

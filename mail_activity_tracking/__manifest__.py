@@ -1,7 +1,7 @@
 {
     "name": "Email activity tracking",
     "summary": "Email activity tracking system for all mails sent",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Social Network",
     "website": "https://www.techvoot.com",
     "author": "Techvoot Solutions",

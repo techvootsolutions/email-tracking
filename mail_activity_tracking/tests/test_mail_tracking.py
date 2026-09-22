@@ -9,7 +9,7 @@ from odoo.fields import Command
 from odoo.tests.common import TransactionCase
 from odoo.tools import mute_logger
 
-from odoo.addons.mail_activity_tracking.controllers.maintrackingtracking import BLANK, MailTrackingController
+from odoo.addons.mail_activity_tracking.controllers.maintracking import BLANK, MailTrackingController
 
 mock_send_email = "odoo.addons.base.models.ir_mail_server." "IrMailServer.send_email"
 
@@ -372,7 +372,7 @@ class TestMailTracking(TransactionCase):
         )
         return mail, tracking_email
 
-    @mute_logger("odoo.addons.mail_activity_tracking.controllers.maintracking")
+    @mute_logger("odoo.addons.mail_activity_tracking.controllers.main")
     def test_mail_send(self):
         controller = MailTrackingController()
         db = self.env.cr.dbname
@@ -392,7 +392,7 @@ class TestMailTracking(TransactionCase):
             # Two events again because no tracking_email_id found for False
             self.assertEqual(2, len(tracking.tracking_event_ids))
 
-    @mute_logger("odoo.addons.mail_activity_tracking.controllers.maintracking")
+    @mute_logger("odoo.addons.mail_activity_tracking.controllers.main")
     def test_mail_tracking_open(self):
         def mock_error_function(*args, **kwargs):
             raise Exception()
