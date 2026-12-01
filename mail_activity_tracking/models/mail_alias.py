@@ -1,14 +1,17 @@
 from odoo import api, models
-from odoo.tools import cache
 
 
 class MailAlias(models.Model):
     _inherit = "mail.alias"
 
     @api.model
-    @cache
+    @api.ormcache()
     def get_aliases(self):
-        """We want to discard these addresses for trackings"""
+        """We want to discard these addresses for trackings.
+
+        The result is cached for every user, so it is computed as superuser.
+        """
+        self = self.sudo()
         aliases = {
             x["display_name"]
             for x in self.search_read([("alias_name", "!=", False)], ["display_name"])
@@ -23,16 +26,16 @@ class MailAlias(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         res = super().create(vals_list)
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return res
 
     def write(self, vals):
         res = super().write(vals)
         if "alias_name" in vals:
-            self.env.registry.clear_cache()
+            self.env.transaction.invalidate_ormcache()
         return res
 
     def unlink(self):
         res = super().unlink()
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
         return res

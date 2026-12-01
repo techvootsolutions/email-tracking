@@ -14,7 +14,7 @@ class MailTrackingEmail(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         records = super().create(vals_list)
-        if self._context.get('res_model') and self._context.get('res_model') in ('crm.lead') and self._context.get('record_id'):
-            record_id = self.env[self._context.get('res_model')].browse(self._context.get('record_id'))
+        if self.env.context.get('res_model') and self.env.context.get('res_model') in ('crm.lead') and self.env.context.get('record_id'):
+            record_id = self.env[self.env.context.get('res_model')].browse(self.env.context.get('record_id'))
             record_id.update({'mail_activity_tracking_id': records.id})
         return records

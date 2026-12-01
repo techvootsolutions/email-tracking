@@ -8,13 +8,13 @@ from collections import namedtuple
 from urllib.parse import urljoin
 import requests
 
-from odoo import _, api, fields, models, tools
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from ..wizards.res_config_settings import MAILGUN_TIMEOUT
 
 from odoo.fields import Command
-from odoo.tools import email_split, cache
+from odoo.tools.mail import append_content_to_html, email_split
 
 _logger = logging.getLogger(__name__)
 
@@ -164,14 +164,14 @@ class MailActivityTracking(models.Model):
         if not self.ids or self.env.user.has_group("base.group_system"):
             return self.ids
         # Override ORM to get the values directly
-        self._cr.execute(
+        self.env.cr.execute(
             """
             SELECT id, mail_message_id, partner_id
             FROM mail_activity_tracking WHERE id IN %s
             """,
             (tuple(self.ids),),
         )
-        msg_linked = self._cr.fetchall()
+        msg_linked = self.env.cr.fetchall()
         if not msg_linked:
             return []
         _, msg_ids, partner_ids = zip(*msg_linked, strict=True)
@@ -193,51 +193,45 @@ class MailActivityTracking(models.Model):
         ]
 
     @api.model
-    def _search(
-        self,
-        args,
-        offset=0,
-        limit=None,
-        order=None,
-        access_rights_uid=None,
-    ):
+    def _search(self, domain, offset=0, limit=None, order=None, **kwargs):
         """Filter ids based on related records ACLs"""
-        allowed = super()._search(
-            args, offset, limit, order, access_rights_uid=access_rights_uid
-        )
-        if not self.env.user.has_group("base.group_system"):
-            ids = self.browse(allowed)._find_allowed_tracking_ids()
-            allowed = self.browse(ids)._as_query(order)
-        return allowed
+        query = super()._search(domain, offset, limit, order, **kwargs)
+        if not self.env.su and not self.env.user.has_group("base.group_system"):
+            ids = self.browse(query)._find_allowed_tracking_ids()
+            query = self.browse(ids)._as_query(ordered=bool(order))
+        return query
 
-    def check_access_rule(self, operation):
-        """Rely on related messages ACLs"""
-        super().check_access_rule(operation)
-        allowed_ids = self._search([("id", "in", self._find_allowed_tracking_ids())])
-        disallowed_ids = set(self.exists().ids).difference(set(allowed_ids))
-        if not disallowed_ids:
-            return
-        raise AccessError(
-            _(
-                "The requested operation cannot be completed due to security "
-                "restrictions. Please contact your system administrator.\n\n"
-                "(Document type: %(desc)s, Operation: %(operation)s)"
-            )
-            % {"desc": self._description, "operation": operation}
-            + " - ({} {}, {} {})".format(
-                _("Records:"), list(disallowed_ids), _("User:"), self._uid
-            )
-        )
+    def _check_access(self, operation):
+        """Rely on related messages ACLs.
 
-    def read(self, fields=None, load=None):
-        """Override to explicitly call check_access_rule, that is not called
-        by the ORM. It instead directly fetches ir.rules and apply them.
+        Since v18 the ORM routes every access check (read, write, ...) through
+        ``_check_access``, which replaces the former ``check_access_rule``
+        override and the explicit call to it from ``read``.
         """
-        if not self.env.user.has_group("base.group_system"):
-            self.check_access_rule("read")
-        if load is None:
-            return super().read(fields=fields)
-        return super().read(fields=fields, load=load)
+        result = super()._check_access(operation)
+        if result or self.env.su or self.env.user.has_group("base.group_system"):
+            return result
+        records = self._origin.exists()
+        allowed_ids = set(records._find_allowed_tracking_ids())
+        forbidden = records.filtered(lambda rec: rec.id not in allowed_ids)
+        if not forbidden:
+            return None
+
+        def make_error():
+            return AccessError(
+                _(
+                    "The requested operation cannot be completed due to security "
+                    "restrictions. Please contact your system administrator.\n\n"
+                    "(Document type: %(desc)s, Operation: %(operation)s)",
+                    desc=self._description,
+                    operation=operation,
+                )
+                + " - ({} {}, {} {})".format(
+                    _("Records:"), forbidden.ids, _("User:"), self.env.uid
+                )
+            )
+
+        return forbidden, make_error
 
     @api.model
     def email_is_bounced(self, email):
@@ -264,12 +258,12 @@ class MailActivityTracking(models.Model):
     def email_score_from_email(self, email):
         if not email:
             return 0.0
-        data = self.sudo().read_group(
+        data = self.sudo()._read_group(
             [("recipient_address", "=", email.lower())],
-            ["recipient_address", "state"],
             ["state"],
+            ["__count"],
         )
-        mapped_data = {state["state"]: state["state_count"] for state in data}
+        mapped_data = {state: count for state, count in data}
         return self.with_context(mt_states=mapped_data).sudo().email_score()
 
     @api.model
@@ -328,11 +322,11 @@ class MailActivityTracking(models.Model):
     @api.depends("time")
     def _compute_date(self):
         for email in self:
-            email.date = fields.Date.to_string(fields.Date.from_string(email.time))
+            email.date = fields.Date.to_date(email.time)
 
     def _get_mail_tracking_img(self):
-        m_config = self.env["ir.config_parameter"]
-        base_url = m_config.get_param("mail_activity_tracking.base.url") or m_config.get_param(
+        m_config = self.env["ir.config_parameter"].sudo()
+        base_url = m_config.get_str("mail_activity_tracking.base.url") or m_config.get_str(
             "web.base.url"
         )
         if self.token:
@@ -374,9 +368,9 @@ class MailActivityTracking(models.Model):
         else:
             values.update(
                 {
-                    "error_smtp_server": tools.ustr(smtp_server),
+                    "error_smtp_server": str(smtp_server),
                     "error_type": exception.__class__.__name__,
-                    "error_description": tools.ustr(exception),
+                    "error_description": str(exception),
                 }
             )
             self.sudo()._partners_email_bounced_set("error")
@@ -390,7 +384,7 @@ class MailActivityTracking(models.Model):
             content = re.sub(
                 r'<img[^>]*data-odoo-tracking-email=["\'][0-9]*["\'][^>]*>', "", content
             )
-            body = tools.append_content_to_html(
+            body = append_content_to_html(
                 content, tracking_url, plaintext=False, container_tag="div"
             )
             email["body"] = body
@@ -420,7 +414,9 @@ class MailActivityTracking(models.Model):
         self._message_partners_check(message, message_id)
         self.sudo().write({"state": "sent"})
         return {
-            "recipient": message["To"],
+            # Since v20 the "To" header lists all the recipients of the
+            # notification (each one still gets their own email)
+            "recipient": self.recipient or message["To"],
             "timestamp": "%.6f" % ts,
             "time": fields.Datetime.to_string(dt),
             "tracking_email_id": self.id,
@@ -510,18 +506,18 @@ class MailActivityTracking(models.Model):
     @api.model
     def _mailgun_values(self):
         icp = self.env["ir.config_parameter"].sudo()
-        api_key = icp.get_param("mailgun.apikey")
+        api_key = icp.get_str("mailgun.apikey")
         if not api_key:
             raise ValidationError(_("There is no Mailgun API key!"))
-        api_url = icp.get_param("mailgun.api_url", "https://api.mailgun.net/v3")
+        api_url = icp.get_str("mailgun.api_url") or "https://api.mailgun.net/v3"
         catchall_domain = self.env["mail.alias.domain"].sudo().search([], limit=1).name
-        domain = icp.get_param("mailgun.domain", catchall_domain or "")
+        domain = icp.get_str("mailgun.domain") or catchall_domain or ""
         if not domain:
             raise ValidationError(_("A Mailgun domain value is needed!"))
-        validation_key = icp.get_param("mailgun.validation_key")
-        web_base_url = icp.get_param("web.base.url")
-        webhooks_domain = icp.get_param("mailgun.webhooks_domain", web_base_url)
-        webhook_signing_key = icp.get_param("mailgun.webhook_signing_key")
+        validation_key = icp.get_str("mailgun.validation_key")
+        web_base_url = icp.get_str("web.base.url")
+        webhooks_domain = icp.get_str("mailgun.webhooks_domain") or web_base_url
+        webhook_signing_key = icp.get_str("mailgun.webhook_signing_key")
         return MailgunParameters(
             api_key,
             api_url,
@@ -652,7 +648,7 @@ class MailActivityTracking(models.Model):
         timeout = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("mailgun.timeout", MAILGUN_TIMEOUT)
+            .get_float("mailgun.timeout", MAILGUN_TIMEOUT)
         )
         api_key, api_url, domain, *__ = self._mailgun_values()
         for tracking in self.filtered("message_id"):

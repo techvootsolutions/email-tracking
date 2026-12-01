@@ -4,21 +4,21 @@
 <t t-name="mail_activity_tracking.FailedMessageReview">
     <span>
         <a
-                href="#"
-                class="btn btn-link btn-success text-muted p-0 me-3"
-                role="button"
-                t-on-click="setFailedMessageReviewed"
-            >
-            <i class="fa fa-check" role="img" aria-label="Set As Reviewed" />
+            href="#"
+            class="btn btn-link btn-success text-muted p-0 me-3"
+            role="button"
+            t-on-click.prevent="this.setFailedMessageReviewed"
+        >
+            <i class="oi" data-icon="check" role="img" aria-label="Set As Reviewed" />
             Set as Reviewed
         </a>
         <a
-                href="#"
-                class="btn btn-link btn-success text-muted p-0 me-3"
-                role="button"
-                t-on-click="retryFailedMessage"
-            >
-            <i class="fa fa-retweet" role="img" aria-label="Retry" />
+            href="#"
+            class="btn btn-link btn-success text-muted p-0 me-3"
+            role="button"
+            t-on-click.prevent="this.retryFailedMessage"
+        >
+            <i class="oi" data-icon="replay" role="img" aria-label="Retry" />
             Retry
         </a>
     </span>

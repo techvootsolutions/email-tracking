@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+mail_activity_tracking_portal_public_rule,mail_activity_tracking: portal/public: read access on my email trackings,mail.activity.tracking,base.group_public,r,"[('partner_id', '=', user.partner_id.id)]"
+mail_activity_tracking_portal_public_rule_1,mail_activity_tracking: portal/public: read access on my email trackings,mail.activity.tracking,base.group_portal,r,"[('partner_id', '=', user.partner_id.id)]"
+access_mail_activity_tracking_group_user,mail_activity_tracking group_user,mail.activity.tracking,base.group_user,r,
+access_mail_activity_tracking_group_system,mail_activity_tracking group_system,mail.activity.tracking,base.group_system,crud,
+access_mail_activity_event_group_user,mail_activity_event group_user,mail.activity.event,base.group_user,r,
+access_mail_activity_event_group_system,mail_activity_event group_system,mail.activity.event,base.group_system,crud,
+access_mail_activity_tracking_resend_user,mail.activity.tracking.resend user,mail.activity.tracking.resend,base.group_user,crud,
+access_mail_activity_tracking_resend_partner_user,mail.activity.tracking.resend.partner user,mail.activity.tracking.resend.partner,base.group_user,crud,

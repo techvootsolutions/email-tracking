@@ -2,89 +2,65 @@
 <templates xml:space="preserve">
 
 <t t-name="mail_activity_tracking.FailedMessage">
-    <div class="card mb-2">
+    <div class="o_mail_tracking_FailedMessage card mb-2">
         <div class="card-body py-2">
-            <div class="o-mail-Activity d-flex px-3 py-1 mb-2">
-                <div class="o-mail-Activity-sidebar flex-shrink-0 position-relative">
+            <div class="d-flex px-3 py-1 mb-2">
+                <div class="o_mail_tracking_FailedMessage_sidebar flex-shrink-0 position-relative">
                     <img
-                            class="o-mail-Message-avatar w-100 h-100 rounded"
-                            t-att-src="authorAvatarUrl"
-                            t-att-class="authorAvatarAttClass"
-                            t-on-click.stop.prevent="onClickAvatar"
-                        />
-                        <div
-                            class="o-mail-Activity-iconContainer position-absolute top-100 start-100 translate-middle d-flex align-items-center justify-content-center mt-n1 ms-n1 rounded-circle w-50 h-50 bg-danger text-light"
-                        >
-                            <i class="fa small fa-exclamation" />
-                        </div>
+                        class="o-mail-Message-avatar w-100 h-100 rounded"
+                        t-att-src="this.message.authorAvatarUrl"
+                    />
+                    <div
+                        class="o_mail_tracking_FailedMessage_icon position-absolute top-100 start-100 translate-middle d-flex align-items-center justify-content-center mt-n1 ms-n1 rounded-circle bg-danger text-light"
+                    >
+                        <i class="oi small" data-icon="priority_high" />
+                    </div>
                 </div>
-                <div class="flex-grow px-3">
-                    <div class="o-mail-Activity-info lh-1">
-                        <span
-                                t-if="message.author or message.email_from"
-                                class="o-mail-Message-author"
-                                t-on-click.stop.prevent="onClickAvatar"
-                                t-att-role="hasAuthorClickable() ? 'button' : ''"
-                            >
-                            <strong class="me-1 text-truncate"><t
-                                        t-if="message.author"
-                                        t-esc="message.author.name"
-                                    /><t
-                                        t-else=""
-                                        t-esc="message.email_from"
-                                    /></strong>
-                        </span>
+                <div class="flex-grow-1 px-3">
+                    <div class="lh-1">
+                        <strong class="me-1 text-truncate" t-out="this.message.authorName" />
                         <small
-                                t-if="!message.is_transient"
-                                class="o-mail-Message-date text-muted opacity-75"
-                                t-att-class="{ 'me-2': !isAlignedRight }"
-                                t-att-title="message.datetimeShort"
-                            >
-                            - <RelativeTime datetime="message.datetime" />
+                            t-if="!this.message.is_transient"
+                            class="o-mail-Message-date text-muted opacity-75"
+                            t-att-title="this.message.datetimeMedium"
+                        >
+                            - <RelativeTime datetime="this.message.datetime" />
                         </small>
                         <i
-                                class="fa fa-info-circle btn-link btn-primary cursor-pointer ms-1"
-                                role="img"
-                                title="Info"
-                                aria-label="Info"
-                                t-on-click="toggleDetails"
-                            />
+                            class="oi btn-link btn-primary cursor-pointer ms-1"
+                            data-icon="info"
+                            role="img"
+                            title="Info"
+                            aria-label="Info"
+                            t-on-click="this.toggleDetails"
+                        />
                     </div>
                     <div class="lh-lg">
-                        <FailedMessageReview message="message" />
+                        <FailedMessageReview message="this.message" />
                         <span>
                             <a
-                                    href="#"
-                                    class="btn btn-link btn-success text-muted p-0 me-3"
-                                    role="button"
-                                    t-on-click="onClickJump"
-                                >
-                                <i
-                                        class="fa fa-angle-double-down"
-                                        role="img"
-                                        aria-label="Go"
-                                    />
+                                href="#"
+                                class="btn btn-link btn-success text-muted p-0 me-3"
+                                role="button"
+                                t-on-click.prevent="this.onClickJump"
+                            >
+                                <i class="oi" data-icon="keyboard_double_arrow_down" role="img" aria-label="Go" />
                                 Go to message
                             </a>
                         </span>
                     </div>
-                    <div class="o-mail-Activity-info lh-1">
+                    <div class="lh-1">
                         <strong class="text-danger">Failed Recipients: </strong>
-                        <MessageTracking
-                                partner_trackings="failed_recipients"
-                                message="message"
-                                skip_track_links="true"
-                            />
+                        <MessageTracking trackings="this.failedRecipients" skipTrackLinks="true" />
                     </div>
                     <div
-                            class="position-relative text-break o-mail-Message-body p-1"
-                            t-if="state.showDetails"
-                        >
-                        <em
-                                t-if="message.subject and !message.isSubjectSimilarToOriginThreadName and !message.isSubjectDefault"
-                                class="mb-1 me-2"
-                            >Subject: <t t-out="message.subject" /></em>
-                        <t t-if="message.body" t-out="message.body" />
+                        class="position-relative text-break o-mail-Message-body p-1"
+                        t-if="this.state.showDetails"
+                    >
+                        <em t-if="this.showSubject" class="mb-1 me-2">
+                            Subject: <t t-out="this.message.subject" />
+                        </em>
+                        <t t-if="this.message.body" t-out="this.message.richBody" />
                     </div>
                 </div>
             </div>

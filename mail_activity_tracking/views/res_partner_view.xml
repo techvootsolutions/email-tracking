@@ -13,7 +13,7 @@
                     context="{'search_default_recipient_address': email, 'default_recipient_address': email}"
                     type="action"
                     class="oe_stat_button"
-                    icon="fa-envelope-o"
+                    icon="mail"
                     invisible="not tracking_emails_count"
                 >
                 <field
@@ -68,13 +68,14 @@
     <field name="model">res.partner</field>
     <field name="inherit_id" ref="base.view_res_partner_filter" />
     <field name="arch" type="xml">
-        <filter name="type_company" position="after">
-            <separator />
+        <!-- 'type_company' filter does not exist anymore since v20 -->
+        <filter name="inactive" position="before">
             <filter
                     string="Email bounced"
                     name="email_bounced"
                     domain="[('email', '!=' , False), ('email_bounced', '=', True)]"
                 />
+            <separator />
         </filter>
     </field>
 </record>

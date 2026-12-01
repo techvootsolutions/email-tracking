@@ -11,8 +11,9 @@ from odoo.addons.web.controllers.utils import ensure_db
 
 import werkzeug
 
-import odoo
 from odoo import SUPERUSER_ID, api, http, _
+from odoo.http.router import db_filter
+from odoo.sql_db import db_connect
 
 from odoo.addons.mail.controllers.mail import MailController
 
@@ -23,14 +24,13 @@ BLANK = "R0lGODlhAQABAIAAANvf7wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
 
 @contextmanager
 def db_env(dbname):
-    if not http.db_filter([dbname]):
+    if not db_filter([dbname]):
         raise werkzeug.exceptions.BadRequest()
-    cr = None
-    if dbname == http.request.db:
-        cr = http.request.cr
-    if not cr:
-        cr = odoo.sql_db.db_connect(dbname).cursor()
-    yield api.Environment(cr, SUPERUSER_ID, {})
+    if dbname == http.request.db and http.request.env:
+        yield api.Environment(http.request.env.cr, SUPERUSER_ID, {})
+        return
+    with db_connect(dbname).cursor() as cr:
+        yield api.Environment(cr, SUPERUSER_ID, {})
 
 
 class MailTrackingController(MailController):
@@ -117,7 +117,7 @@ class MailTrackingController(MailController):
         if not hmac.compare_digest(str(signature), str(hmac_digest)):
             raise ValidationError(_("Wrong signature"))
 
-    @route(["/mail/tracking/mailgun/all"], auth="none", type="json", csrf=False)
+    @route(["/mail/tracking/mailgun/all"], auth="none", type="jsonrpc", csrf=False)
     def mail_tracking_mailgun_webhook(self):
         """Handles and processes incoming webhook events from Mailgun."""
         ensure_db()

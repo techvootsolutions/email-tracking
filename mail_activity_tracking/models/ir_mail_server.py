@@ -33,7 +33,7 @@ class IrMailServer(models.Model):
         return (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("mail_activity_tracking.tracking_img_disabled", False)
+            .get_bool("mail_activity_tracking.tracking_img_disabled")
         )
 
     def _tracking_img_remove(self, body):
@@ -41,7 +41,7 @@ class IrMailServer(models.Model):
             r'<img[^>]*data-odoo-tracking-email=["\'][0-9]*["\'][^>]*>', "", body
         )
 
-    def build_email(
+    def _build_email__(  # noqa: PLW3201
         self,
         email_from,
         email_to,
@@ -66,7 +66,7 @@ class IrMailServer(models.Model):
             # the tracking image in case it's to be disabled
             if self._tracking_img_disabled(tracking_email_id):
                 body = self._tracking_img_remove(body)
-        msg = super().build_email(
+        msg = super()._build_email__(
             email_from=email_from,
             email_to=email_to,
             subject=subject,

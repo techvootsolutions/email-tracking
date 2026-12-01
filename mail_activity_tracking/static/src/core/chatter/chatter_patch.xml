@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="mail_activity_tracking.FailedMessageList">
+        <div class="o_mail_tracking_FailedMessageList">
+            <div class="d-flex pt-2 px-2 cursor-pointer fw-bold" t-on-click="this.toggleFailedMessageList">
+                <hr class="flex-grow-1 fs-3" />
+                <div class="d-flex align-items-center px-3 text-danger">
+                    <i
+                        class="oi oi-fw"
+                        t-att-data-icon="this.state.showFailedMessageList ? 'arrow_drop_down' : 'arrow_right'"
+                    />
+                    Failed messages
+                    <span
+                        t-if="!this.state.showFailedMessageList"
+                        class="badge rounded-pill ms-2 text-bg-danger"
+                        t-out="this.failedMessages.length"
+                    />
+                </div>
+                <hr class="flex-grow-1 fe-3" />
+            </div>
+            <div t-if="this.state.showFailedMessageList" class="d-flex flex-column">
+                <t t-foreach="this.failedMessages" t-as="failedMessage" t-key="failedMessage.id">
+                    <FailedMessage message="failedMessage" />
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <!-- Failed messages panel toggler -->
+        <xpath expr="//button[@t-on-click='this.onClickSearch']" position="before">
+            <button
+                t-if="this.failedMessages.length"
+                class="o_mail_tracking_FailedMessagesButton btn btn-link px-1 text-danger"
+                t-att-class="{ 'opacity-75': this.state.activePanel !== this.FAILED_MESSAGES_PANEL }"
+                aria-label="Failed messages"
+                title="Failed messages"
+                t-on-click="this.onClickFailedMessages"
+            >
+                <i class="oi oi-fw" data-icon="warning" role="img" />
+                <sup class="o-mail-Followers-counter" t-out="this.failedMessages.length" />
+            </button>
+        </xpath>
+        <!-- Failed messages list, below the planned activities -->
+        <xpath expr="//t[@t-call='mail.ActivityList']/.." position="after">
+            <t
+                t-if="this.failedMessages.length and this.state.activePanel !== this.FAILED_MESSAGES_PANEL and !this.messageSearch.searching and !this.messageSearch.searched"
+                t-call="mail_activity_tracking.FailedMessageList"
+            />
+        </xpath>
+        <!-- Failed messages panel: replaces the thread while open -->
+        <xpath expr="//SearchMessageResult" position="before">
+            <div
+                t-if="this.state.activePanel === this.FAILED_MESSAGES_PANEL"
+                class="o_mail_tracking_FailedMessagesPanel bg-inherit"
+            >
+                <div class="d-flex align-items-center">
+                    <hr class="flex-grow-1" />
+                    <span class="p-3 fw-bold text-danger">Failed messages</span>
+                    <hr class="flex-grow-1" />
+                </div>
+                <p t-if="!this.failedMessages.length" class="text-center text-muted">
+                    No failed messages.
+                </p>
+                <div class="d-flex flex-column px-2">
+                    <t t-foreach="this.failedMessages" t-as="failedMessage" t-key="failedMessage.id">
+                        <FailedMessage
+                            message="failedMessage"
+                            onClickJump.bind="this.closeFailedMessagesPanel"
+                        />
+                    </t>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//SearchMessageResult" position="attributes">
+            <attribute name="t-if" />
+            <attribute name="t-elif">this.messageSearch.searching or this.messageSearch.searched</attribute>
+        </xpath>
+    </t>
+</templates>

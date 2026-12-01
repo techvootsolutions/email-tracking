@@ -69,9 +69,10 @@ class MailActivityEvent(models.Model):
         index=True,
     )
 
-    _sql_constraints = [
-        ("mailgun_id_unique", "UNIQUE(mailgun_id)", "Mailgun event IDs must be unique!")
-    ]
+    _mailgun_id_unique = models.Constraint(
+        'UNIQUE(mailgun_id)',
+        "Mailgun event IDs must be unique!",
+    )
 
     @api.depends("recipient")
     def _compute_recipient_address(self):
@@ -88,7 +89,7 @@ class MailActivityEvent(models.Model):
     @api.depends("time")
     def _compute_date(self):
         for email in self:
-            email.date = fields.Date.to_string(fields.Date.from_string(email.time))
+            email.date = fields.Date.to_date(email.time)
 
     def _process_data(self, tracking_email, metadata, event_type, state):
         ts = time.time()

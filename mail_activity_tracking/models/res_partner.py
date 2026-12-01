@@ -73,7 +73,7 @@ class ResPartner(models.Model):
         timeout = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("mailgun.timeout", MAILGUN_TIMEOUT)
+            .get_float("mailgun.timeout", MAILGUN_TIMEOUT)
         )
         if not params.validation_key:
             raise UserError(
@@ -162,7 +162,7 @@ class ResPartner(models.Model):
         timeout = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("mailgun.timeout", MAILGUN_TIMEOUT)
+            .get_float("mailgun.timeout", MAILGUN_TIMEOUT)
         )
         for partner in self:
             res = requests.get(
@@ -187,11 +187,11 @@ class ResPartner(models.Model):
         timeout = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("mailgun.timeout", MAILGUN_TIMEOUT)
+            .get_float("mailgun.timeout", MAILGUN_TIMEOUT)
         )
         for partner in self:
             res = requests.post(
-                urljoin(api_url, "/v3/{domain}/bounces"),
+                urljoin(api_url, f"/v3/{domain}/bounces"),
                 auth=("api", api_key),
                 data={"address": partner.email},
                 timeout=timeout,
@@ -210,7 +210,7 @@ class ResPartner(models.Model):
         timeout = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param("mailgun.timeout", MAILGUN_TIMEOUT)
+            .get_float("mailgun.timeout", MAILGUN_TIMEOUT)
         )
         for partner in self:
             res = requests.delete(

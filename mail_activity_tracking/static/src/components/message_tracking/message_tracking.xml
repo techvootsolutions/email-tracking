@@ -1,40 +1,60 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates xml:space="preserve">
     <t t-name="mail_activity_tracking.MessageTracking">
-        <t t-set="skip_track_links" t-value="props.skip_track_links" />
-        <t t-foreach="partner_trackings" t-as="tracking" t-key="tracking_index">
-            <t t-if="!tracking_first">
-                -
-            </t>
+        <t t-foreach="this.props.trackings" t-as="tracking" t-key="tracking.tracking_delta">
+            <t t-if="!tracking_first"> - </t>
             <a
-                t-if="tracking['partner_id']"
-                t-attf-class="o_mail_action_tracking_partner #{tracking['isCc'] ? 'o_mail_cc' : ''}"
-                t-att-data-partner="tracking['partner_id']"
+                t-if="tracking.partner_id"
+                t-attf-class="o_mail_action_tracking_partner #{tracking.isCc ? 'o_mail_cc' : ''}"
+                t-att-data-partner="tracking.partner_id"
                 href="#"
-                data-oe-model="res.partner"
-                t-att-data-oe-id="tracking['partner_id']"
-                t-out="tracking['recipient']"
+                t-on-click="(ev) => this.onClickPartner(ev, tracking)"
+                t-out="tracking.recipient"
             />
             <span
                 t-else=""
-                t-attf-class="#{tracking['isCc'] ? 'o_mail_cc' : ''}"
-                t-out="tracking['recipient']"
+                t-attf-class="#{tracking.isCc ? 'o_mail_cc' : ''}"
+                t-out="tracking.recipient"
             />
-            <t
-                t-if="tracking['status'] === 'error' &amp;&amp; tracking['error_type'] === 'no_recipient'"
-                t-set="title_status"
-                t-value="tracking['error_description']"
-            />
-            <t t-else="" t-set="title_status" t-value="tracking['status_human']" />
             <span
+                t-if="!this.props.skipTrackLinks"
                 class="mail_tracking ps-1 text-black-50"
-                t-if="!skip_track_links"
-                t-att-data-tracking="tracking['tracking_id']"
-                t-att-title="title_status"
-                type="button"
-                t-on-click="_onTrackingStatusClick"
+                t-att-data-tracking="tracking.tracking_id"
+                t-att-title="this.titleStatus(tracking)"
+                role="button"
+                t-on-click="(ev) => this.onTrackingStatusClick(ev, tracking)"
             >
-                <t t-call="mail_activity_tracking.TrackingStatus" />
+                <span t-if="tracking.isCc" class="mail_tracking_cc">
+                    <i class="oi" data-icon="closed_caption" role="img" aria-label="Cc" />
+                </span>
+                <span t-elif="!tracking.partner_id" class="mail_anon_recipient">
+                    <i class="oi" data-icon="visibility_off" role="img" aria-label="Anonymous Recipient" />
+                </span>
+                <span t-elif="tracking.status === 'unknown'" class="mail_tracking_unknown">
+                    <i class="oi" data-icon="block" role="img" aria-label="Unknown Status" />
+                </span>
+                <span t-elif="tracking.status === 'waiting'" class="mail_tracking_waiting">
+                    <i class="oi" data-icon="schedule" role="img" aria-label="Waiting Status" />
+                </span>
+                <span t-elif="tracking.status === 'error'" class="mail_tracking_error text-danger">
+                    <i
+                        t-if="tracking.error_type === 'no_recipient'"
+                        class="oi oi-filled"
+                        data-icon="person_remove"
+                        role="img"
+                        aria-label="Error Status"
+                    />
+                    <i t-else="" class="oi" data-icon="close" role="img" aria-label="Error Status" />
+                </span>
+                <span t-elif="tracking.status === 'sent'" class="mail_tracking_sent">
+                    <i class="oi" data-icon="check" role="img" aria-label="Sent Status" />
+                </span>
+                <span t-elif="tracking.status === 'delivered'" class="mail_tracking_delivered">
+                    <i class="oi" data-icon="done_all" role="img" aria-label="Delivered Status" />
+                </span>
+                <span t-elif="tracking.status === 'opened'" class="mail_tracking_opened text-success">
+                    <i class="oi" data-icon="done_all" role="img" aria-label="Opened Status" />
+                </span>
             </span>
         </t>
     </t>

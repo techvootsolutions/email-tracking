@@ -1,9 +1,7 @@
-from email.utils import getaddresses
-
 from lxml import etree
 
 from odoo import _, api, fields, models
-from odoo.tools import email_split, email_split_and_format
+from odoo.tools.mail import email_split, email_split_and_format
 
 
 class MailThread(models.AbstractModel):
@@ -61,52 +59,33 @@ class MailThread(models.AbstractModel):
             mail_trackings.event_create("soft_bounce", message_dict)
         return super()._routing_handle_bounce(email_message, message_dict)
 
-    def _message_get_suggested_recipients(self):
+    def _message_add_suggested_recipients(self, force_primary_email=False):
         """
-            Adds 'extra' recipients as suggested recipients.
+            Adds 'extra' recipients (the 'Cc' and 'To' addresses of the emails
+            received on the record) as suggested recipients.
 
-            If the recipient is associated with a res.partner, it will be used.
+            Core then links them to an existing `res.partner` when there is one
+            (the partner is suggested), otherwise the plain email is suggested.
+            Aliases are never suggested.
         """
-        res = super()._message_get_suggested_recipients()
-        self._add_extra_recipients_suggestions(res, "email_cc", _("Cc"))
-        self._add_extra_recipients_suggestions(res, "email_to", _("Anon. To"))
-        return res
-
-    def _add_extra_recipients_suggestions(self, suggestions, field_mail, reason):
-        """
-            Adds extra recipients as suggested recipients for the email.
-
-            This function processes additional email recipients and, if they are linked to a `res.partner`, associates them accordingly. The recipients are then marked as suggested recipients for the email.
-
-            If a recipient has an associated `res.partner` record, it will be utilized to enhance recipient suggestions.
-
-            Returns:
-                None
-        """
-        ResPartnerObj = self.env["res.partner"]
+        suggested = super()._message_add_suggested_recipients(
+            force_primary_email=force_primary_email
+        )
         aliases = self.env["mail.alias"].get_aliases()
-        email_extra_formated_list = []
         for record in self:
-            emails_extra = record.message_ids.mapped(field_mail)
-            for email in emails_extra:
-                email_extra_formated_list.extend(email_split_and_format(email))
-        email_extra_formated_list = set(email_extra_formated_list)
-        email_extra_list = [x[1] for x in getaddresses(email_extra_formated_list)]
-        partners_info = self.sudo()._message_partner_info_from_emails(email_extra_list)
-        for pinfo in partners_info:
-            partner_id = pinfo["partner_id"]
-            email_formed = email_split(pinfo["full_name"])
-            email = email_formed and email_formed[0].lower()
-            if not partner_id:
-                if email not in aliases:
-                    self._message_add_suggested_recipient(
-                        suggestions, email=email, reason=reason
-                    )
-            else:
-                partner = ResPartnerObj.browse(partner_id)
-                self._message_add_suggested_recipient(
-                    suggestions, partner=partner, reason=reason
-                )
+            extra_emails = []
+            for field_mail in ("email_cc", "email_to"):
+                for email in record.message_ids.mapped(field_mail):
+                    for email_formatted in email_split_and_format(email):
+                        email_normalized = email_split(email_formatted)
+                        if (
+                            email_normalized
+                            and email_normalized[0].lower() not in aliases
+                            and email_formatted not in extra_emails
+                        ):
+                            extra_emails.append(email_formatted)
+            suggested[record.id]["email_to_lst"] += extra_emails
+        return suggested
 
     @api.model
     def get_view(self, view_id=None, view_type="form", **options):

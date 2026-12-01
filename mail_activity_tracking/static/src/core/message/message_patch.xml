@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-inherit="mail.Message" t-inherit-mode="extension">
+        <xpath expr="//div[@name='header']" position="after">
+            <p
+                t-if="this.message.partner_trackings?.length and !this.props.messageSearch"
+                class="o_mail_tracking mb-0 small"
+            >
+                <strong>To: </strong>
+                <MessageTracking trackings="this.message.partner_trackings" />
+            </p>
+        </xpath>
+    </t>
+</templates>

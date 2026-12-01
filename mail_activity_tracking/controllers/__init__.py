@@ -1,2 +1,2 @@
 from . import maintracking
-from . import mailbox
+from . import messaging_menu

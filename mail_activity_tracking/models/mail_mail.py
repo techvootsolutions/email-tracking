@@ -25,14 +25,16 @@ class MailMail(models.Model):
             "sender": self.email_from,
         }
 
-    def _prepare_outgoing_list(self, recipients_follower_status=None):
+    def _prepare_outgoing_list(self, mail_server=False, doc_to_followers=None):
         """
             Creates a `mail.activity.tracking` record and appends the tracking image to the email. 
             Please note that, due to the inability to add mail headers in this function, 
-            the tracking image added here will later be utilized in the `IrMailServer.build_email` 
+            the tracking image added here will later be utilized in the `IrMailServer._build_email__` 
             method to extract the `mail.activity.tracking` record ID and set the `X-Odoo-MailTracking-ID` header.
         """
-        emails = super()._prepare_outgoing_list(recipients_follower_status)
+        emails = super()._prepare_outgoing_list(
+            mail_server=mail_server, doc_to_followers=doc_to_followers
+        )
         for email in emails:
             vals = self._tracking_email_value(email)
             tracking_email = self.env["mail.activity.tracking"].sudo().with_context(res_model=self.model, record_id=self.res_id).create(vals)

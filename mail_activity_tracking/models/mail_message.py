@@ -1,8 +1,10 @@
 from email.utils import getaddresses
 
 from odoo import _, api, fields, models
-from odoo.osv import expression
+from odoo.fields import Domain
 from odoo.tools import email_split
+
+from odoo.addons.mail.tools.discuss import Store
 
 
 class MailMessage(models.Model):
@@ -16,7 +18,7 @@ class MailMessage(models.Model):
     mail_tracking_ids = fields.One2many(
         comodel_name="mail.activity.tracking",
         inverse_name="mail_message_id",
-        auto_join=True,
+        bypass_search_access=True,
         string="Mail Trackings",
     )
     mail_tracking_needs_action = fields.Boolean(
@@ -58,22 +60,18 @@ class MailMessage(models.Model):
         """
             Searches for messages marked as failed for the active user.
             Note that `notificacion_ids` is a record that changes when the user marks the message as read.
+
+            Since v19 the ORM only calls search methods with the "in" operator
+            (it rewrites `= True` / `!= False` ... into `in` and negates the rest).
         """
-        notification_partner_ids = self.search(
-            [("notification_ids.res_partner_id", "=", self.env.user.partner_id.id)]
-        )
-        return expression.normalize_domain(
-            [
-                (
-                    "mail_tracking_ids.state",
-                    "in" if value else "not in",
-                    list(self.get_failed_states()),
-                ),
-                ("mail_tracking_needs_action", "=", True),
-                "|",
-                ("author_id", "=", self.env.user.partner_id.id),
-                ("id", "in", notification_partner_ids.ids),
-            ]
+        if operator != "in":
+            return NotImplemented
+        partner_id = self.env.user.partner_id.id
+        return Domain(
+            "mail_tracking_ids.state", "in", list(self.get_failed_states())
+        ) & Domain("mail_tracking_needs_action", "=", True) & (
+            Domain("author_id", "=", partner_id)
+            | Domain("notification_ids.res_partner_id", "=", partner_id)
         )
 
     def _mail_tracking_status_map_get(self):
@@ -254,8 +252,70 @@ class MailMessage(models.Model):
 
     def set_need_action_done(self):
         """This will mark the messages to be ignored in the tracking issues filter"""
-        self.check_access_rule("read")
+        self.check_access("read")
         self.mail_tracking_needs_action = False
+        self._notify_mail_tracking_update()
+
+    def _notify_mail_tracking_update(self):
+        """Push the new tracking data of the messages to the current user's
+        web client (chatter failed list, recipients status and the "Failed"
+        messaging menu tab)."""
+        Store(bus_channel=self.env.user).add(
+            self,
+            lambda res: (
+                res.attr(
+                    "partner_trackings",
+                    lambda message: message.mail_tracking_status(),
+                ),
+                res.attr("mail_tracking_needs_action"),
+                res.attr("is_failed_message"),
+            ),
+        )
+
+    def _mail_tracking_cancel_failed_notifications(self, partners):
+        """Cancel the failed email notifications of ``partners`` (the ones that
+        won't be sent again)."""
+        self.ensure_one()
+        self.check_access("read")
+        # sudo: mail.notification - updating notifications of a readable message
+        self.sudo().notification_ids.filtered(
+            lambda n: n.notification_type == "email"
+            and n.res_partner_id in partners
+            and n.notification_status in ("exception", "bounce")
+        ).write({"notification_status": "canceled"})
+        self._notify_message_notification_update()
+
+    def _mail_tracking_resend(self, partners):
+        """Send again the email of the message to ``partners``.
+
+        Used to be done by the core ``mail.resend.message`` wizard (with
+        ``resend_existing=True``), removed since v19. A partner has only one
+        notification per message, so the previous email notification is
+        replaced by the one created when notifying again. New trackings are
+        created by ``mail.mail._prepare_outgoing_list``.
+        """
+        self.ensure_one()
+        self.check_access("read")
+        record = self.env["mail.thread"]
+        if self.model and self.res_id and isinstance(
+            self.env.get(self.model), self.env.registry["mail.thread"]
+        ):
+            record = self.env[self.model].browse(self.res_id)
+        # sudo: mail.notification - replacing notifications of a readable message
+        self.sudo().notification_ids.filtered(
+            lambda n: n.notification_type == "email" and n.res_partner_id in partners
+        ).unlink()
+        recipients_data = self.env["mail.followers"]._get_recipient_data(
+            None, "comment", False, pids=partners.ids
+        )
+        email_partners_data = [
+            pdata
+            for pid, pdata in recipients_data[0].items()
+            if pid and pdata.get("notif", "email") == "email"
+        ]
+        record._notify_thread_by_email(
+            self, email_partners_data, send_after_commit=False
+        )
         self._notify_message_notification_update()
 
     @api.model
@@ -273,29 +333,17 @@ class MailMessage(models.Model):
         ]
         return res
 
-    def _message_notification_format(self):
-        """Add info for the web client"""
-        formatted_notifications = super()._message_notification_format()
-        for notification in formatted_notifications:
-            message = self.filtered(
-                lambda x, notification=notification: x.id == notification["id"]
-            )
-            notification.update(
-                {
-                    "mail_tracking_needs_action": message.mail_tracking_needs_action,
-                    "is_failed_message": message.is_failed_message,
-                }
-            )
-        return formatted_notifications
+    def _store_extra_fields(self, res: Store.FieldList, *, format_reply):
+        """Add the tracking info for the web client.
 
-    def _message_format_extras(self, format_reply):
-        """Add info for the web client"""
-        res = super()._message_format_extras(format_reply)
-        res.update(
-            {
-                "partner_trackings": self.mail_tracking_status(),
-                "mail_tracking_needs_action": self.mail_tracking_needs_action,
-                "is_failed_message": self.is_failed_message,
-            }
-        )
-        return res
+        Replaces ``_message_format_extras`` which no longer exists since the
+        messages are sent to the web client through the ``Store``.
+        """
+        super()._store_extra_fields(res, format_reply=format_reply)
+        if not res.is_for_internal_users():
+            return
+        res.attr("partner_trackings", lambda message: message.mail_tracking_status())
+        res.attr("mail_tracking_needs_action")
+        if res.is_for_current_user():
+            # depends on the current user (author / notified partner)
+            res.attr("is_failed_message")
